@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9 — Common collections</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-09">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-08.html">← Day 8</a>
+  <a href="day-10.html">Day 10 →</a>
+</nav>
+
+<p class="part">Week 2 · Idiomatic Rust · Day 9 of 30</p>
+<h1>Common collections</h1>
+<p class="subtitle"><code>Vec</code>, <code>String</code>, <code>HashMap</code></p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>These three types carry almost all data inside a service. Rust's <code>String</code> differs from Java's in ways that bite.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 9 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>Vec&lt;T&gt;</code>: <code>Vec::new()</code>, <code>vec![1, 2]</code>, <code>push</code>; <code>v[i]</code> panics when out of range, <code>v.get(i)</code> returns <code>Option</code>.</li>
+  <li>Iterate with <code>for x in &amp;v</code> or <code>for x in &amp;mut v { *x += 1 }</code>; a <code>Vec</code> of an enum can hold mixed kinds of data.</li>
+  <li><code>String</code> is UTF-8 bytes. <code>push_str</code>, <code>format!</code>; <code>s1 + &amp;s2</code> moves <code>s1</code>.</li>
+  <li>No indexing <code>s[0]</code>: a byte index isn't a character. Use <code>.chars()</code> or <code>.bytes()</code>; range slicing must hit character boundaries.</li>
+  <li><code>HashMap&lt;K, V&gt;</code>: <code>insert</code>, <code>get</code> → <code>Option&lt;&amp;V&gt;</code>; owned keys/values move into the map.</li>
+  <li>Entry API: <code>*map.entry(word).or_insert(0) += 1;</code></li>
+  <li>The default hasher is DoS-resistant rather than fastest.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p><code>ArrayList</code> → <code>Vec</code>; <code>StringBuilder</code> → <code>String</code> (it's growable); <code>Map.merge</code>/<code>computeIfAbsent</code> → <code>entry().or_insert()</code>. Java strings are UTF-16 and indexable; Rust's are UTF-8 and not.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Holding <code>&amp;v[0]</code> then calling <code>v.push</code> → E0502.</li>
+  <li><code>s[0]</code> on a <code>String</code> → E0277.</li>
+  <li>Slicing <code>&amp;s[0..1]</code> on a multi-byte character panics at runtime.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Book chapter 8 exercises: median and mode of a <code>Vec&lt;i32&gt;</code>; pig latin; a text interface that adds employees to departments in a <code>HashMap&lt;String, Vec&lt;String&gt;&gt;</code> and lists them sorted.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can choose between <code>v[i]</code> and <code>v.get(i)</code> and explain the difference.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can explain why Rust strings can't be indexed by integer, and iterate characters correctly.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can count occurrences with the <code>HashMap</code> entry API.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I finished at least two of the three chapter 8 exercises.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch08-00-common-collections.html">Book ch. 8 Common Collections</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-08.html">← Day 8</a> <a href="day-10.html">Day 10 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

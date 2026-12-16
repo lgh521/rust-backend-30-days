@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 — Getting started and common concepts</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-01">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  
+  <a href="day-02.html">Day 2 →</a>
+</nav>
+
+<p class="part">Week 1 · Foundations and ownership · Day 1 of 30</p>
+<h1>Getting started and common concepts</h1>
+<p class="subtitle">Cargo, variables, types, functions, control flow</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Get a working toolchain and the syntax every later day builds on. Every backend service in Week 4 starts with <code>cargo new</code>.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> <a href="../lessons/0001-cargo-bindings-expressions.html">open the Day 1 lesson</a> — complete teaching, worked examples, practice steps and quiz.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Cargo is build tool + package manager: <code>cargo new</code>, <code>check</code>, <code>run</code>, <code>build --release</code>; <code>Cargo.toml</code> ≈ <code>pom.xml</code>, <code>Cargo.lock</code> pins exact versions.</li>
+  <li>Variables are immutable by default; <code>mut</code> opts in. <code>const</code> needs a type and may be global.</li>
+  <li>Shadowing (<code>let x = …</code> again) makes a new variable and may change type; <code>mut</code> cannot.</li>
+  <li>Integer types <code>i8…i128</code>, <code>u8…u128</code>, <code>isize/usize</code>; overflow panics in debug, wraps in release; use <code>checked_*</code>, <code>wrapping_*</code>, <code>saturating_*</code>, <code>overflowing_*</code>.</li>
+  <li><code>char</code> is a 4-byte Unicode scalar; tuples and fixed-size arrays <code>[T; N]</code> on the stack; out-of-bounds index panics.</li>
+  <li>Expressions vs statements: a block's last expression without <code>;</code> is its value; a function returns its final expression.</li>
+  <li><code>if</code> is an expression (no ternary); <code>loop</code> can <code>break value</code>; <code>for x in 0..n</code>, <code>0..=n</code>, <code>.rev()</code>; labels <code>'outer</code>.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p><code>final var</code> → <code>let</code>; <code>switch</code> expression with implicit <code>yield</code> → every block; <code>Math.addExact</code> → <code>checked_add</code> returning <code>Option</code>.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>A trailing <code>;</code> on a function's last line → E0308 (returns <code>()</code>).</li>
+  <li>Assuming overflow wraps like Java: debug builds panic.</li>
+  <li>Expecting <code>mut</code> to allow a type change.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>The lesson's 8 break-it-on-purpose steps in <code>practice/day01</code>, ending with a loop-based <code>fib(n) -&gt; u64</code>.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can create, check, run and release-build a project with Cargo and say what each command is for.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can explain immutable-by-default, <code>mut</code>, <code>const</code>, and when shadowing is the better tool.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can pick an integer type (including <code>usize</code> for indexes) and an explicit overflow method.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain why a trailing semicolon changes a function's return type, and fix E0308.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p5"><span>I can write <code>loop</code> with <code>break value</code>, <code>while</code>, and <code>for</code> over <code>..</code>, <code>..=</code> and <code>.rev()</code> ranges.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p6"><span>I scored at least 6 / 8 on the Day 1 quiz.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch01-00-getting-started.html">Book ch. 1 Getting Started</a> · <a href="https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html">Book ch. 3 Common Programming Concepts</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer> <a href="day-02.html">Day 2 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

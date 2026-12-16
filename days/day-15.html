@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15 — Workspaces, docs, Box, Deref, Drop</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-15">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-14.html">← Day 14</a>
+  <a href="day-16.html">Day 16 →</a>
+</nav>
+
+<p class="part">Week 3 · The advanced core · Day 15 of 30</p>
+<h1>Workspaces, docs, <code>Box</code>, <code>Deref</code>, <code>Drop</code></h1>
+<p class="subtitle">Multi-crate projects and the first smart pointers</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Real services are workspaces of crates; <code>Drop</code> is how Rust releases connections, locks and files automatically.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 15 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Documentation comments <code>///</code> (item) and <code>//!</code> (crate/module) render with <code>cargo doc</code>; code examples in docs run as tests.</li>
+  <li>Workspaces: a root <code>Cargo.toml</code> with <code>[workspace] members</code>; one shared <code>Cargo.lock</code> and <code>target/</code>; <code>cargo run -p name</code>.</li>
+  <li><code>Box&lt;T&gt;</code> puts a value on the heap; needed for recursive types (otherwise E0072: infinite size).</li>
+  <li><code>Deref</code> lets <code>*</code> work on smart pointers; <em>deref coercion</em> turns <code>&amp;String</code> into <code>&amp;str</code> and <code>&amp;Box&lt;T&gt;</code> into <code>&amp;T</code> automatically.</li>
+  <li><code>Drop</code> runs cleanup when a value goes out of scope; call <code>std::mem::drop(x)</code> to drop early (calling <code>.drop()</code> directly is E0040).</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Maven multi-module → workspace. Javadoc → <code>///</code>, but examples are compiled and tested. <code>Drop</code> ≈ <code>AutoCloseable</code> that you can't forget to close. Every Java object is effectively boxed; in Rust it's opt-in.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Boxing everything Java-style when stack values work.</li>
+  <li>Expecting <code>Drop</code> order to be arbitrary: it's reverse declaration order.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Convert <code>practice/day08</code> into a workspace with <code>core</code> (lib) and <code>app</code> (bin). Add <code>///</code> docs with a runnable example. Add a struct with a <code>Drop</code> impl that prints, and observe the order.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can set up a Cargo workspace with a library and a binary crate.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can write doc comments whose examples run under <code>cargo test</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can explain when <code>Box&lt;T&gt;</code> is required.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain deref coercion and the drop order of values.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html">Book §14.2 Publishing a Crate (doc comments)</a> · <a href="https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html">Book §14.3 Cargo Workspaces</a> · <a href="https://doc.rust-lang.org/book/ch15-01-box.html">Book §15.1–15.3</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-14.html">← Day 14</a> <a href="day-16.html">Day 16 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

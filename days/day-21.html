@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 21 — Final Book project: a multithreaded web server</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-21">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-20.html">← Day 20</a>
+  <a href="day-22.html">Day 22 →</a>
+</nav>
+
+<p class="part">Week 3 · The advanced core · Day 21 of 30</p>
+<h1>Final Book project: a multithreaded web server</h1>
+<p class="subtitle">From TCP to a thread pool + review</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Build an HTTP server from raw TCP. After this, you'll know what axum and tokio do for you.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 21 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>TcpListener::bind</code>, iterate <code>incoming()</code> connections, read the request with a <code>BufReader</code>.</li>
+  <li>Write a response: status line, headers, body; serve different files by request line.</li>
+  <li>A slow request blocks a single-threaded server; spawning a thread per request is unbounded.</li>
+  <li>Build a <code>ThreadPool</code>: workers, a channel of jobs typed <code>Box&lt;dyn FnOnce() + Send + 'static&gt;</code>, the receiver shared as <code>Arc&lt;Mutex&lt;…&gt;&gt;</code>.</li>
+  <li>Graceful shutdown: implement <code>Drop</code> for the pool, drop the sender, join the workers.</li>
+  <li>Review quiz covering days 15–20.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p><code>ServerSocket</code> + <code>ExecutorService</code> with a fixed pool; <code>Drop</code> plays the role of <code>shutdown()</code> + <code>awaitTermination</code>.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Holding the mutex lock while running the job (serialises all work).</li>
+  <li>Forgetting to drop the sender, so workers never exit.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Build the server in <code>practice/webserver</code> through graceful shutdown. Load it with a few parallel <code>curl</code> calls including <code>/sleep</code>.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>My server serves pages and handles a slow request without blocking others.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can explain each part of the job type <code>Box&lt;dyn FnOnce() + Send + 'static&gt;</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can explain how the pool shuts down gracefully.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I scored at least 80% on the days 15–20 review quiz.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch21-00-final-project-a-web-server.html">Book ch. 21 Final Project</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-20.html">← Day 20</a> <a href="day-22.html">Day 22 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

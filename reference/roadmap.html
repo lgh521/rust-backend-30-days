@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Day Roadmap — Rust for Backend Services</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="roadmap.html">Roadmap</a>
+  <a href="glossary.html">Glossary</a>
+  <a href="java-to-rust.html">Java → Rust</a>
+  <a href="../days/day-01.html">Start: Day 1</a>
+</nav>
+
+<h1>30 days, one hour a day</h1>
+<p class="subtitle">From Java senior to productive Rust backend developer. Days passed: <span id="days-passed">0</span> / 30</p>
+
+<div class="warn">
+  <span class="label">Honest framing</span>
+  <p>Thirty hours will not make anyone a senior Rust engineer; senior judgment comes from shipping and maintaining Rust in production. What this month <em>can</em> do: give you the whole Book, the mental model that Java does not give you (ownership, lifetimes, traits, async), and one working backend service. Your existing design, testing and operations judgment from Java transfers directly; we spend the time on what does not.</p>
+</div>
+
+<h2>How each day works</h2>
+<ul>
+  <li><strong>Open the day's page</strong> (links below): goal, key ideas, Java bridge, pitfalls, practice and <em>pass expectations</em>.</li>
+  <li><strong>~25 min</strong> — the full lesson linked from that page. It teaches the Book sections in full; Book links are sources, reading them is optional. Ask me for it with "next lesson".</li>
+  <li><strong>~35 min</strong> — practice in <code>practice/</code> with <code>cargo</code>. The compiler is your feedback loop.</li>
+  <li><strong>Pass check</strong> — tick each expectation only when you can do it without notes. All ticked = day passed; the status column below updates.</li>
+</ul>
+<p>Days 7, 14, 21 and 30 are review days: mixed quizzes on earlier material, because retrieval after a gap is what makes it stick. If a quiz goes badly, we slow down rather than push on.</p>
+
+<h2>Week 1 — Foundations and ownership <span class="day-tag">Book ch. 1–6</span></h2>
+<table>
+<thead><tr><th scope="col">Day</th><th scope="col">Topic</th><th scope="col">Pass status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="../days/day-01.html">Getting started and common concepts</a><br><span class="day-tag">Cargo, variables, types, functions, control flow</span></td><td><span class="status" data-day="day-01" data-total="6">not started</span></td></tr>
+<tr><td>2</td><td><a href="../days/day-02.html">Guessing game</a><br><span class="day-tag">First dependency, <code>match</code>, first <code>Result</code></span></td><td><span class="status" data-day="day-02" data-total="5">not started</span></td></tr>
+<tr><td>3</td><td><a href="../days/day-03.html">Ownership and moves</a><br><span class="day-tag">The idea Java never taught you</span></td><td><span class="status" data-day="day-03" data-total="5">not started</span></td></tr>
+<tr><td>4</td><td><a href="../days/day-04.html">Borrowing and slices</a><br><span class="day-tag">References, the borrowing rules, <code>&amp;str</code></span></td><td><span class="status" data-day="day-04" data-total="5">not started</span></td></tr>
+<tr><td>5</td><td><a href="../days/day-05.html">Structs and methods</a><br><span class="day-tag">Data types and <code>impl</code> blocks</span></td><td><span class="status" data-day="day-05" data-total="4">not started</span></td></tr>
+<tr><td>6</td><td><a href="../days/day-06.html">Enums, <code>Option</code> and <code>match</code></a><br><span class="day-tag">No <code>null</code>; exhaustive matching</span></td><td><span class="status" data-day="day-06" data-total="4">not started</span></td></tr>
+<tr><td>7</td><td><a href="../days/day-07.html">Review: days 1–6</a><br><span class="day-tag">Mixed quiz + Rustlings</span></td><td><span class="status" data-day="day-07" data-total="4">not started</span></td></tr>
+</tbody>
+</table>
+<h2>Week 2 — Idiomatic Rust <span class="day-tag">Book ch. 7–13</span></h2>
+<table>
+<thead><tr><th scope="col">Day</th><th scope="col">Topic</th><th scope="col">Pass status</th></tr></thead>
+<tbody>
+<tr><td>8</td><td><a href="../days/day-08.html">Packages, crates and modules</a><br><span class="day-tag">Project structure and privacy</span></td><td><span class="status" data-day="day-08" data-total="4">not started</span></td></tr>
+<tr><td>9</td><td><a href="../days/day-09.html">Common collections</a><br><span class="day-tag"><code>Vec</code>, <code>String</code>, <code>HashMap</code></span></td><td><span class="status" data-day="day-09" data-total="4">not started</span></td></tr>
+<tr><td>10</td><td><a href="../days/day-10.html">Error handling</a><br><span class="day-tag"><code>Result</code>, <code>?</code> and <code>panic!</code></span></td><td><span class="status" data-day="day-10" data-total="4">not started</span></td></tr>
+<tr><td>11</td><td><a href="../days/day-11.html">Generics and traits</a><br><span class="day-tag">Interfaces done differently</span></td><td><span class="status" data-day="day-11" data-total="4">not started</span></td></tr>
+<tr><td>12</td><td><a href="../days/day-12.html">Lifetimes</a><br><span class="day-tag">Proving references stay valid</span></td><td><span class="status" data-day="day-12" data-total="4">not started</span></td></tr>
+<tr><td>13</td><td><a href="../days/day-13.html">Tests and the minigrep project (part 1)</a><br><span class="day-tag"><code>cargo test</code>; a real CLI</span></td><td><span class="status" data-day="day-13" data-total="4">not started</span></td></tr>
+<tr><td>14</td><td><a href="../days/day-14.html">Closures and iterators; finish minigrep</a><br><span class="day-tag">Zero-cost functional style + review</span></td><td><span class="status" data-day="day-14" data-total="5">not started</span></td></tr>
+</tbody>
+</table>
+<h2>Week 3 — The advanced core <span class="day-tag">Book ch. 14–21</span></h2>
+<table>
+<thead><tr><th scope="col">Day</th><th scope="col">Topic</th><th scope="col">Pass status</th></tr></thead>
+<tbody>
+<tr><td>15</td><td><a href="../days/day-15.html">Workspaces, docs, <code>Box</code>, <code>Deref</code>, <code>Drop</code></a><br><span class="day-tag">Multi-crate projects and the first smart pointers</span></td><td><span class="status" data-day="day-15" data-total="4">not started</span></td></tr>
+<tr><td>16</td><td><a href="../days/day-16.html"><code>Rc</code>, <code>RefCell</code> and reference cycles</a><br><span class="day-tag">Shared ownership, interior mutability</span></td><td><span class="status" data-day="day-16" data-total="4">not started</span></td></tr>
+<tr><td>17</td><td><a href="../days/day-17.html">Fearless concurrency</a><br><span class="day-tag">Threads, channels, <code>Mutex</code>, <code>Arc</code>, <code>Send</code>/<code>Sync</code></span></td><td><span class="status" data-day="day-17" data-total="4">not started</span></td></tr>
+<tr><td>18</td><td><a href="../days/day-18.html">Async and await</a><br><span class="day-tag">Futures, tasks, streams</span></td><td><span class="status" data-day="day-18" data-total="4">not started</span></td></tr>
+<tr><td>19</td><td><a href="../days/day-19.html">Trait objects and patterns</a><br><span class="day-tag"><code>dyn Trait</code>; every pattern form</span></td><td><span class="status" data-day="day-19" data-total="4">not started</span></td></tr>
+<tr><td>20</td><td><a href="../days/day-20.html">Advanced features (survey)</a><br><span class="day-tag"><code>unsafe</code>, advanced traits and types, macros</span></td><td><span class="status" data-day="day-20" data-total="4">not started</span></td></tr>
+<tr><td>21</td><td><a href="../days/day-21.html">Final Book project: a multithreaded web server</a><br><span class="day-tag">From TCP to a thread pool + review</span></td><td><span class="status" data-day="day-21" data-total="4">not started</span></td></tr>
+</tbody>
+</table>
+<h2>Week 4 — Backend capstone <span class="day-tag">tokio · axum · serde</span></h2>
+<table>
+<thead><tr><th scope="col">Day</th><th scope="col">Topic</th><th scope="col">Pass status</th></tr></thead>
+<tbody>
+<tr><td>22</td><td><a href="../days/day-22.html">Tokio fundamentals</a><br><span class="day-tag">Runtime, tasks, shared state, channels</span></td><td><span class="status" data-day="day-22" data-total="4">not started</span></td></tr>
+<tr><td>23</td><td><a href="../days/day-23.html">axum: routes, handlers, JSON</a><br><span class="day-tag">Your first REST endpoints</span></td><td><span class="status" data-day="day-23" data-total="4">not started</span></td></tr>
+<tr><td>24</td><td><a href="../days/day-24.html">Shared state and typed errors</a><br><span class="day-tag"><code>State</code>, <code>IntoResponse</code>, error enums</span></td><td><span class="status" data-day="day-24" data-total="4">not started</span></td></tr>
+<tr><td>25</td><td><a href="../days/day-25.html">Persistence behind a repository trait</a><br><span class="day-tag">A real database</span></td><td><span class="status" data-day="day-25" data-total="4">not started</span></td></tr>
+<tr><td>26</td><td><a href="../days/day-26.html">Integration tests and tracing</a><br><span class="day-tag">Testing the service; observability</span></td><td><span class="status" data-day="day-26" data-total="4">not started</span></td></tr>
+<tr><td>27</td><td><a href="../days/day-27.html">Configuration, graceful shutdown, release and Docker</a><br><span class="day-tag">Production readiness</span></td><td><span class="status" data-day="day-27" data-total="4">not started</span></td></tr>
+<tr><td>28</td><td><a href="../days/day-28.html">Quality gate</a><br><span class="day-tag">clippy, rustfmt, docs, API Guidelines</span></td><td><span class="status" data-day="day-28" data-total="4">not started</span></td></tr>
+<tr><td>29</td><td><a href="../days/day-29.html">Performance</a><br><span class="day-tag">Measure, then optimise</span></td><td><span class="status" data-day="day-29" data-total="4">not started</span></td></tr>
+<tr><td>30</td><td><a href="../days/day-30.html">Retrospective and next 90 days</a><br><span class="day-tag">Final review; the road to senior</span></td><td><span class="status" data-day="day-30" data-total="4">not started</span></td></tr>
+</tbody>
+</table>
+
+<footer>
+  This plan adapts. If a day overruns, split it; if quizzes are easy, merge days. Ask your teacher to re-plan any time.
+  Ticks are stored in this browser's local storage; open pages in the same browser to keep them.
+</footer>
+</main>
+<script>
+// Reads the per-day pass ticks written by assets/checklist.js (keys "rust-course:day-NN:pK").
+(function () {
+  let passed = 0;
+  document.querySelectorAll(".status[data-day]").forEach((el) => {
+    const total = Number(el.dataset.total);
+    let done = 0;
+    for (let k = 1; k <= total; k++) {
+      if (localStorage.getItem(`rust-course:${el.dataset.day}:p${k}`) === "1") done++;
+    }
+    if (done === total) { el.textContent = "✓ passed"; el.classList.add("passed"); passed++; }
+    else if (done > 0) { el.textContent = `${done} / ${total} ticked`; }
+  });
+  document.getElementById("days-passed").textContent = passed;
+})();
+</script>
+</body>
+</html>

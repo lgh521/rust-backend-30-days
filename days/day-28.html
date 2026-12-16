@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 28 — Quality gate</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-28">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-27.html">← Day 27</a>
+  <a href="day-29.html">Day 29 →</a>
+</nav>
+
+<p class="part">Week 4 · Backend capstone · Day 28 of 30</p>
+<h1>Quality gate</h1>
+<p class="subtitle">clippy, rustfmt, docs, API Guidelines</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Hold the capstone to the bar a senior reviewer would: lint-clean, formatted, documented, idiomatic API.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 28 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>cargo clippy</code> lints (correctness, style, complexity, perf); fix rather than <code>#[allow]</code>.</li>
+  <li><code>cargo fmt --check</code> in CI.</li>
+  <li><code>cargo doc --open</code>; public items documented with examples.</li>
+  <li>Rust API Guidelines: naming (<code>as_</code>/<code>to_</code>/<code>into_</code>), common trait derives, error types, docs with <code>?</code> in examples.</li>
+  <li>Dependency audit for known vulnerabilities (tool chosen on the day).</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>SonarQube / Checkstyle / SpotBugs / OWASP dependency-check → clippy, rustfmt and a dependency audit.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Blanket <code>#[allow(clippy::…)]</code>.</li>
+  <li>Public API types missing <code>Debug</code>.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Make the capstone clippy-clean and formatted; review it against the API Guidelines checklist and fix what applies; add a CI workflow running fmt, clippy and tests.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span><code>cargo clippy</code> and <code>cargo fmt --check</code> pass with no suppressions I can't justify.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>Public items are documented and <code>cargo doc</code> builds cleanly.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I reviewed the API against the Guidelines checklist and recorded what I changed.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>CI runs fmt, clippy and tests.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://rust-lang.github.io/api-guidelines/checklist.html">Rust API Guidelines checklist</a> · <a href="https://doc.rust-lang.org/book/appendix-04-useful-development-tools.html">Book App. D Useful Development Tools</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-27.html">← Day 27</a> <a href="day-29.html">Day 29 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

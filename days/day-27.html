@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 27 — Configuration, graceful shutdown, release and Docker</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-27">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-26.html">← Day 26</a>
+  <a href="day-28.html">Day 28 →</a>
+</nav>
+
+<p class="part">Week 4 · Backend capstone · Day 27 of 30</p>
+<h1>Configuration, graceful shutdown, release and Docker</h1>
+<p class="subtitle">Production readiness</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Make the service deployable: configured from the environment, stopping cleanly, and packaged small.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 27 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Configuration from environment variables, validated at startup — fail fast with a clear message.</li>
+  <li>Graceful shutdown: listen for a signal and let in-flight requests finish.</li>
+  <li>Release profiles in <code>Cargo.toml</code> (<code>[profile.release]</code>, <code>opt-level</code>).</li>
+  <li>Docker multi-stage build: compile in a Rust image, run from a slim image; <code>.dockerignore</code> excludes <code>target/</code>.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Spring profiles / <code>@ConfigurationProperties</code> → typed config struct; shutdown hooks → graceful shutdown; jlink/distroless images → a single static-ish binary.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Secrets baked into the image or committed config.</li>
+  <li>Sending <code>target/</code> into the Docker build context.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Add a typed config, graceful shutdown on Ctrl-C, a tuned release profile, and a multi-stage Dockerfile. Run the container and hit <code>/health</code>.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>My service reads and validates config from the environment and fails fast.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>Ctrl-C lets in-flight requests finish before exit.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can build and run the service in Docker with a small runtime image.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>No secrets are in the image or the repository.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://tokio.rs/tokio/topics/shutdown">Tokio: Graceful Shutdown</a> · <a href="https://doc.rust-lang.org/book/ch14-01-release-profiles.html">Book §14.1 Release Profiles</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-26.html">← Day 26</a> <a href="day-28.html">Day 28 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

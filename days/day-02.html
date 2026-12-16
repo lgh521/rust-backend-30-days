@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 — Guessing game</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-02">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-01.html">← Day 1</a>
+  <a href="day-03.html">Day 3 →</a>
+</nav>
+
+<p class="part">Week 1 · Foundations and ownership · Day 2 of 30</p>
+<h1>Guessing game</h1>
+<p class="subtitle">First dependency, <code>match</code>, first <code>Result</code></p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Write a complete interactive program: read input, parse it, compare, loop. It touches crates, <code>Result</code> and <code>match</code> before the chapters that explain them in depth.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 2 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Add a crate with <code>cargo add</code> (writes <code>[dependencies]</code>); Cargo uses SemVer ranges, and <code>Cargo.lock</code> keeps builds reproducible until <code>cargo update</code>.</li>
+  <li><code>use</code> brings items into scope; the <em>prelude</em> is imported automatically.</li>
+  <li><code>String::new()</code> is an <em>associated function</em> (like a static factory); <code>guess.trim()</code> is a method.</li>
+  <li><code>read_line(&amp;mut guess)</code> passes a mutable reference so the function can append to your <code>String</code>.</li>
+  <li>Fallible operations return <code>Result</code> (<code>Ok</code> / <code>Err</code>); <code>.expect("msg")</code> panics on <code>Err</code>.</li>
+  <li><code>match</code> on <code>cmp()</code>'s <code>Ordering::Less / Greater / Equal</code>; on <code>Result</code> to skip bad input with <code>continue</code>.</li>
+  <li>Shadow the input: <code>let guess: u32 = guess.trim().parse()…</code>; <code>loop</code> + <code>break</code> to finish.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p><code>Scanner.nextLine()</code> → <code>read_line</code>; <code>Integer.parseInt</code> throwing <code>NumberFormatException</code> → <code>parse()</code> returning <code>Result</code>; <code>compareTo</code>'s int → the <code>Ordering</code> enum.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Forgetting <code>trim()</code>: <code>read_line</code> keeps the newline, so <code>parse</code> fails.</li>
+  <li>Using <code>expect</code> on user input crashes on typos; match on the <code>Result</code> instead.</li>
+  <li>Not using the crate version the Book's text uses → API differences.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Build the game in <code>practice/day02</code>. Then: limit to 7 attempts and print the count; reject numbers outside 1–100 with a message.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can add a dependency with <code>cargo add</code> and explain what <code>Cargo.lock</code> pins.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can read a line from stdin and parse it, handling invalid input without crashing.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can write a <code>match</code> over <code>Ordering</code> and over <code>Ok</code> / <code>Err</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain an associated function (<code>String::new</code>) vs a method (<code>guess.trim()</code>).</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p5"><span>My game limits attempts and rejects out-of-range numbers.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html">Book ch. 2 Programming a Guessing Game</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-01.html">← Day 1</a> <a href="day-03.html">Day 3 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17 — Fearless concurrency</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-17">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-16.html">← Day 16</a>
+  <a href="day-18.html">Day 18 →</a>
+</nav>
+
+<p class="part">Week 3 · The advanced core · Day 17 of 30</p>
+<h1>Fearless concurrency</h1>
+<p class="subtitle">Threads, channels, <code>Mutex</code>, <code>Arc</code>, <code>Send</code>/<code>Sync</code></p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Web servers are concurrent. Rust makes data races compile errors; today you see how.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 17 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>thread::spawn</code> returns a <code>JoinHandle</code>; <code>join()</code> waits. Closures moved into threads need <code>move</code>.</li>
+  <li>Channels: <code>mpsc::channel()</code>; clone the sender for multiple producers; <code>send</code> takes ownership; iterate the receiver.</li>
+  <li><code>Mutex&lt;T&gt;</code> owns the data it protects; <code>lock()</code> returns a guard that unlocks when dropped.</li>
+  <li><code>Arc&lt;T&gt;</code> is the thread-safe <code>Rc</code>; share a mutex as <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>.</li>
+  <li><code>Send</code> (can move to another thread) and <code>Sync</code> (can be shared by reference) are marker traits checked by the compiler; <code>Rc</code> is neither.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p><code>ExecutorService</code>/<code>Thread</code> → <code>thread::spawn</code>; <code>BlockingQueue</code> → channels; <code>synchronized</code>/<code>ReentrantLock</code> → <code>Mutex</code>, except the data lives <em>inside</em> the lock so you can't touch it unlocked. Deadlocks are still possible.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Forgetting <code>move</code> on a thread closure → borrowed value may not live long enough.</li>
+  <li>Using <code>Rc</code> with threads → <code>Rc</code> cannot be sent between threads safely.</li>
+  <li>Holding a lock guard longer than needed.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Count words across 4 files in parallel: (a) with a channel sending per-file counts, (b) with <code>Arc&lt;Mutex&lt;HashMap&gt;&gt;</code>. Compare the code.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can spawn threads, move data into them and join them.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can use a channel with multiple producers.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can share mutable state with <code>Arc&lt;Mutex&lt;T&gt;&gt;</code> and explain the guard.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain <code>Send</code> and <code>Sync</code> and why <code>Rc</code> fails to compile across threads.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch16-00-concurrency.html">Book ch. 16 Fearless Concurrency</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-16.html">← Day 16</a> <a href="day-18.html">Day 18 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

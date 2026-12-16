@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 18 — Async and await</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-18">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-17.html">← Day 17</a>
+  <a href="day-19.html">Day 19 →</a>
+</nav>
+
+<p class="part">Week 3 · The advanced core · Day 18 of 30</p>
+<h1>Async and await</h1>
+<p class="subtitle">Futures, tasks, streams</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>axum and tokio are async. Today builds the mental model before the runtime details in Week 4.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 18 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>async fn</code> returns a <em>future</em>; <code>.await</code> suspends until it's ready.</li>
+  <li>Futures are lazy: nothing runs until something awaits or polls them.</li>
+  <li>A <em>runtime</em> drives futures; the Book uses its helper crate <code>trpl</code> (built on tokio) to hide setup.</li>
+  <li>Concurrency with async: run futures together (join), race them (select), spawn tasks, pass messages over async channels.</li>
+  <li>Streams are futures in sequence (async iterators).</li>
+  <li>Under the hood: the <code>Future</code> trait, <code>Pin</code> and <code>Unpin</code>.</li>
+  <li>Threads vs tasks: tasks are lightweight and cooperatively scheduled; blocking a task blocks its thread.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p><code>CompletableFuture</code> starts eagerly; a Rust future does nothing until awaited. Java virtual threads hide suspension; Rust makes it explicit with <code>.await</code> and needs no GC or stack per task.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Calling an async function and forgetting <code>.await</code> (compiler warns: unused future).</li>
+  <li>Blocking calls (e.g. <code>std::thread::sleep</code>) inside async code.</li>
+  <li>Mixing up concurrency (interleaving) with parallelism.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Follow the Book's chapter 17 examples in <code>practice/day18</code>: two futures joined, a race, and an async channel.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can explain why futures are lazy and what a runtime does.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can write an <code>async fn</code> and await it inside a runtime.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can run two futures concurrently and race two futures.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain why blocking inside async code is harmful.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch17-00-async-await.html">Book ch. 17 Async and Await</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-17.html">← Day 17</a> <a href="day-19.html">Day 19 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

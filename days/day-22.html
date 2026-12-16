@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 22 — Tokio fundamentals</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-22">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-21.html">← Day 21</a>
+  <a href="day-23.html">Day 23 →</a>
+</nav>
+
+<p class="part">Week 4 · Backend capstone · Day 22 of 30</p>
+<h1>Tokio fundamentals</h1>
+<p class="subtitle">Runtime, tasks, shared state, channels</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Tokio is the async runtime under axum. You'll learn how tasks, shared state and channels work in async code.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 22 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>#[tokio::main]</code> starts the runtime; the tutorial builds a mini Redis client and server.</li>
+  <li><code>tokio::spawn</code> starts a task; spawned futures must be <code>'static</code> and <code>Send</code>.</li>
+  <li>Shared state: <code>Arc&lt;Mutex&lt;…&gt;&gt;</code>; a std mutex is fine if it is never held across an <code>.await</code>.</li>
+  <li>Channels: <code>mpsc</code> for many-to-one, <code>oneshot</code> for a single reply; a manager task that owns a resource.</li>
+  <li>Don't block the runtime: blocking work belongs off the async worker threads.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Netty's event loop + executors; a tokio task ≈ a very cheap virtual thread that yields only at <code>.await</code>.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Holding a <code>MutexGuard</code> across <code>.await</code> → the future is not <code>Send</code>.</li>
+  <li>Blocking calls inside tasks starve the runtime.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Follow the Tokio tutorial from Setup through Channels in <code>practice/day22</code>.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can spawn tasks and explain the <code>'static</code> and <code>Send</code> requirements.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can share state between tasks safely and explain the mutex-across-await rule.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can coordinate tasks with <code>mpsc</code> and <code>oneshot</code> channels.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I finished the tutorial through Channels.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://tokio.rs/tokio/tutorial">Tokio tutorial</a> · <a href="https://tokio.rs/tokio/tutorial/spawning">Tokio: Spawning</a> · <a href="https://tokio.rs/tokio/tutorial/shared-state">Tokio: Shared state</a> · <a href="https://tokio.rs/tokio/tutorial/channels">Tokio: Channels</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-21.html">← Day 21</a> <a href="day-23.html">Day 23 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8 — Packages, crates and modules</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-08">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-07.html">← Day 7</a>
+  <a href="day-09.html">Day 9 →</a>
+</nav>
+
+<p class="part">Week 2 · Idiomatic Rust · Day 8 of 30</p>
+<h1>Packages, crates and modules</h1>
+<p class="subtitle">Project structure and privacy</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>A backend service is a library crate (domain, services) plus a thin binary. Today you learn to lay that out.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 8 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>A <em>package</em> (one <code>Cargo.toml</code>) holds crates: any number of binary crates, at most one library crate.</li>
+  <li>Crate roots: <code>src/main.rs</code> (binary) and <code>src/lib.rs</code> (library).</li>
+  <li><code>mod</code> declares a module; everything is <em>private by default</em>; <code>pub</code> exposes it.</li>
+  <li><code>pub struct</code> keeps fields private unless each is <code>pub</code>; <code>pub enum</code> makes all variants public.</li>
+  <li>Paths: absolute <code>crate::…</code>, relative <code>self::</code> / <code>super::</code>; <code>use</code> shortens them; <code>as</code> renames; <code>pub use</code> re-exports.</li>
+  <li>Nested and glob imports: <code>use std::{cmp::Ordering, io};</code>, <code>use std::collections::*;</code>.</li>
+  <li>Modules in files: <code>mod service;</code> loads <code>src/service.rs</code> or <code>src/service/mod.rs</code>-style layouts.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Packages ≈ modules, but declared in a tree from the crate root, not by directory alone. Privacy is per module, not per class. <code>pub use</code> is like a curated public API facade.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Declaring <code>mod x;</code> in two places.</li>
+  <li>Forgetting that struct fields stay private after <code>pub struct</code>.</li>
+  <li>Glob imports hiding where names come from (use them mainly in tests).</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Create <code>practice/day08</code> with <code>src/lib.rs</code> containing modules <code>domain</code> (a <code>User</code> struct) and <code>service</code> (functions using it), each in its own file, and a <code>main.rs</code> that uses the library.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can explain package vs crate vs module.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can split code into modules across files and wire them up with <code>mod</code> and <code>use</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can control visibility with <code>pub</code>, including struct fields vs enum variants.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can use <code>crate::</code>, <code>super::</code> and <code>pub use</code> correctly.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html">Book ch. 7 Packages, Crates, and Modules</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-07.html">← Day 7</a> <a href="day-09.html">Day 9 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

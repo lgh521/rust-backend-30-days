@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 — Ownership and moves</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-03">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-02.html">← Day 2</a>
+  <a href="day-04.html">Day 4 →</a>
+</nav>
+
+<p class="part">Week 1 · Foundations and ownership · Day 3 of 30</p>
+<h1>Ownership and moves</h1>
+<p class="subtitle">The idea Java never taught you</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Ownership is how Rust manages memory without a garbage collector. Every borrow-checker error you will meet in a web service traces back to today.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 3 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Stack (fixed size, fast, LIFO) vs heap (sized at runtime, allocated, reached by pointer).</li>
+  <li>Three rules: each value has one <em>owner</em>; there is one owner at a time; when the owner goes out of scope, the value is <em>dropped</em>.</li>
+  <li><code>String</code> owns heap data. <code>let s2 = s1;</code> <em>moves</em> it: only pointer/length/capacity are copied and <code>s1</code> becomes invalid.</li>
+  <li><code>.clone()</code> makes an explicit deep copy — visible, never implicit.</li>
+  <li>Types that implement <code>Copy</code> (integers, <code>bool</code>, <code>char</code>, floats, tuples of <code>Copy</code> types) are copied instead of moved.</li>
+  <li>Passing a value to a function moves or copies it, exactly like assignment; returning a value moves ownership out.</li>
+  <li>Memory is freed deterministically when the owner's scope ends — no GC pauses, no leaks from forgotten <code>close()</code>.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>In Java, <code>b = a</code> copies a reference and both stay usable; the GC frees memory later. In Rust, assignment of an owning value transfers ownership and the old name is dead. Think of every value as if it lived in its own <code>try-with-resources</code>.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Using a value after moving it into a function → E0382 <em>borrow of moved value</em>.</li>
+  <li>Sprinkling <code>.clone()</code> to silence the compiler instead of borrowing (Day 4).</li>
+  <li>Believing a move copies heap data: it copies only the handle.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>In <code>practice/day03</code>, write 6 small snippets (assignment, function call, return, <code>Copy</code> vs <code>String</code>) and predict compile/no-compile before running each. Do the in-page quizzes of the Brown edition §4.1.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can state the three ownership rules from memory.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can predict whether an assignment or function call moves or copies a value.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can read E0382 and fix it in at least two ways (clone, restructure, or return ownership).</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain when memory is freed and why Rust needs no garbage collector.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p5"><span>I completed the Brown edition §4.1 quizzes.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://rust-book.cs.brown.edu/ch04-01-what-is-ownership.html">Book §4.1 What is Ownership? (Brown interactive edition)</a> · <a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html">Book §4.1 (official)</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-02.html">← Day 2</a> <a href="day-04.html">Day 4 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

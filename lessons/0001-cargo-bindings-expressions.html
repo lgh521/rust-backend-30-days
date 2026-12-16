@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 — Getting started and common programming concepts</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="../days/day-01.html">Day 1 page &amp; pass check</a>
+  <a href="../days/day-02.html">Day 2 →</a>
+</nav>
+
+<h1>Getting started and common programming concepts</h1>
+<p class="subtitle">The Book's chapters 1 and 3, taught in full for a Java developer.</p>
+
+<div class="win">
+  <span class="label">Today's win · ~60 min</span>
+  <p>About 25 minutes on this page, then about 35 minutes at the keyboard. By the end you will have a working toolchain and a Cargo project, and you will have triggered compile errors and runtime panics on purpose so you can read them calmly. Every backend service you build in Week 4 starts with the same <code>cargo new</code>.</p>
+</div>
+
+<p>Everything you need is on this page. Each section ends with a <strong>Source</strong> link to the matching section of <a href="https://doc.rust-lang.org/book/"><em>The Rust Programming Language</em></a> (the Book). Use it to check a claim or go deeper; you don't have to read it. All the code here was compiled and run on stable Rust 1.100.1, edition 2024.</p>
+
+<nav class="toc" aria-label="Lesson contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#install">Installing Rust</a></li>
+    <li><a href="#hello">Hello, World! and how a Rust program is built</a></li>
+    <li><a href="#cargo">Cargo, your Maven</a></li>
+    <li><a href="#variables">Variables, constants, and shadowing</a></li>
+    <li><a href="#types">Data types</a></li>
+    <li><a href="#functions">Functions, statements, and expressions</a></li>
+    <li><a href="#comments">Comments</a></li>
+    <li><a href="#control">Control flow: <code>if</code> and loops</a></li>
+    <li><a href="#practice">Practice: break it on purpose</a></li>
+    <li><a href="#quiz">Check yourself</a></li>
+  </ol>
+</nav>
+
+<!-- ================================================================== -->
+<p class="part">Part 1 · Getting started · Book chapter 1</p>
+
+<h2 id="install">1 · Installing Rust</h2>
+<p>You install Rust through <strong>rustup</strong>, a command-line tool that manages Rust versions and their tools (think SDKMAN! for JDKs). On macOS and Linux the official installer is:</p>
+<pre><code>curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh</code></pre>
+<p>If rustup is installed but <strong>no toolchain is selected yet</strong>, <code>cargo</code> and <code>rustc</code> refuse to run. Do this once:</p>
+<pre><code>rustup default stable     # download the latest stable toolchain and make it the default
+rustc --version           # check it worked; the Book assumes 1.99.1 or later
+cargo --version</code></pre>
+<p>Rust also needs a <em>linker</em>, the program that joins the compiled pieces into one executable. On macOS that comes with Apple's command-line tools. If you ever see linker errors, run <code>xcode-select --install</code>.</p>
+<table>
+<caption>rustup commands you will use</caption>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>rustup update</code></td><td>Update to the newest stable release. Rust ships a release every six weeks.</td></tr>
+<tr><td><code>rustup doc</code></td><td>Open the offline standard-library docs. <code>rustup doc --book</code> opens the Book offline.</td></tr>
+<tr><td><code>rustup self uninstall</code></td><td>Remove Rust and rustup completely.</td></tr>
+</tbody>
+</table>
+<p><strong>Editor:</strong> install <strong>rust-analyzer</strong>, Rust's official language server. It provides completion, go-to-definition, inline type hints and inline errors. In VS Code, install the "rust-analyzer" extension. JetBrains users can use RustRover. Inline type hints help a lot in the first week, because Rust infers most types for you.</p>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch01-01-installation.html">Book §1.1 Installation</a> · <a href="https://doc.rust-lang.org/book/appendix-04-useful-development-tools.html">Appendix D: development tools</a></p>
+
+<h2 id="hello">2 · Hello, World! and how a Rust program is built</h2>
+<p>A complete Rust program in a file called <code>main.rs</code>:</p>
+<pre><code>fn main() {
+    println!("Hello, world!");
+}</code></pre>
+<p>Compile it and run it:</p>
+<pre><code>rustc main.rs     # produces an executable called "main"
+./main            # prints: Hello, world!</code></pre>
+<p>Four things to notice:</p>
+<ol>
+  <li><strong><code>fn main()</code> is the entry point</strong>, like <code>public static void main(String[] args)</code>. It takes no parameters; you read command-line arguments through the standard library instead (Day 13). There is no surrounding class: in Rust, functions can stand on their own.</li>
+  <li><strong><code>println!</code> is a macro, not a function.</strong> The <code>!</code> tells you so. A macro is code that writes code at compile time. <code>println!</code> is a macro because it checks the format string against its arguments while compiling. You will learn to write macros on Day 20; for now, just recognise the <code>!</code>.</li>
+  <li><strong>A semicolon ends most lines</strong>, as in Java. In Rust the semicolon also changes what a line means. You will see why in <a href="#functions">section 6</a>.</li>
+  <li><strong>Rust is compiled ahead of time</strong> to a native executable. You can give <code>./main</code> to someone who has no Rust installed and it runs. Java compiles to bytecode, which needs a JVM to run. Rust has no JVM, no JIT compiler and no garbage collector.</li>
+</ol>
+<p>Formatting is standardised: <code>rustfmt</code> (run it as <code>cargo fmt</code>) formats code in the community style, which uses four-space indentation. Treat it like a team-wide formatter that is never up for debate.</p>
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p><code>rustc</code> is roughly <code>javac</code>, but its output runs directly on the machine. In practice you will rarely call <code>rustc</code> yourself, just as you rarely call <code>javac</code> by hand. Cargo calls it for you.</p>
+</div>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch01-02-hello-world.html">Book §1.2 Hello, World!</a></p>
+
+<h2 id="cargo">3 · Cargo, your Maven</h2>
+<p><strong>Cargo</strong> is Rust's build system <em>and</em> package manager. It builds your code, downloads dependencies (Rust calls them <em>crates</em>), runs tests and generates docs. Almost every Rust project uses it.</p>
+<pre><code>cargo new hello_cargo
+cd hello_cargo</code></pre>
+<p>This creates the following layout, and also starts a git repository with a <code>.gitignore</code> unless you are already inside one:</p>
+<pre><code>hello_cargo/
+├── Cargo.toml      # the manifest: like pom.xml
+└── src/
+    └── main.rs     # source code always lives under src/</code></pre>
+<p><code>Cargo.toml</code> is written in TOML (Tom's Obvious, Minimal Language):</p>
+<pre><code>[package]
+name = "hello_cargo"
+version = "0.1.0"
+edition = "2024"      # which Rust edition's rules this crate uses
+
+[dependencies]        # third-party crates go here (you add your first one on Day 2)</code></pre>
+<p>Cargo's conventions: source files go in <code>src/</code>, and the top level holds only README, licence and configuration files. If you started a project without Cargo, move the code into <code>src/</code> and create a <code>Cargo.toml</code>.</p>
+
+<h3>Building and running</h3>
+<table>
+<caption>The Cargo commands you will use every day, with their Java equivalents</caption>
+<thead><tr><th scope="col">Cargo</th><th scope="col">Closest Java habit</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>cargo build</code></td><td><code>mvn compile</code></td><td>Debug build: quick to compile, unoptimised. Executable goes in <code>target/debug/</code>.</td></tr>
+<tr><td><code>cargo run</code></td><td><code>mvn exec:java</code></td><td>Builds if anything changed, then runs.</td></tr>
+<tr><td><code>cargo check</code></td><td>IDE compile-on-save</td><td>Checks that the code compiles but produces no executable. Much faster than building: run it constantly while writing code.</td></tr>
+<tr><td><code>cargo build --release</code></td><td><code>mvn package</code> for production</td><td>Optimised build in <code>target/release/</code>. Slower to compile, faster to run. Benchmark only this build.</td></tr>
+</tbody>
+</table>
+<p>The first build also creates <strong><code>Cargo.lock</code></strong>, which records the exact version of every dependency that was resolved. Cargo maintains it, so never edit it by hand. Maven has no direct equivalent; it is closest to a fully pinned dependency tree. Debug and release are two <em>profiles</em>: one for fast rebuilds while developing, and one for the program you ship.</p>
+<p>Cargo commands are the same on every OS and in every project, so working on any Rust project you have cloned looks like this:</p>
+<pre><code>git clone example.org/someproject
+cd someproject
+cargo build</code></pre>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch01-03-hello-cargo.html">Book §1.3 Hello, Cargo!</a></p>
+
+<!-- ================================================================== -->
+<p class="part">Part 2 · Common programming concepts · Book chapter 3</p>
+
+<h2 id="variables">4 · Variables, constants, and shadowing</h2>
+
+<h3>Variables are immutable by default</h3>
+<p><code>let x = 5;</code> behaves like Java's <code>final var x = 5;</code>. Assigning to it again is a <em>compile</em> error (<code>E0384: cannot assign twice to immutable variable</code>). To allow reassignment you opt in with <code>mut</code>:</p>
+<pre><code>let mut x = 5;
+println!("x = {x}");   // x = 5
+x = 6;
+println!("x = {x}");   // x = 6</code></pre>
+<p>Why a default of immutable? If one part of the code assumes a value never changes and another part changes it, you get bugs that are hard to trace. With immutable as the default, the compiler guarantees that the value stays put. When you do write <code>mut</code>, it tells readers that this value will change. Note also that <code>{x}</code> inside a format string prints the variable <code>x</code> directly.</p>
+
+<h3>Constants</h3>
+<pre><code>const THREE_HOURS_IN_SECONDS: u32 = 60 * 60 * 3;</code></pre>
+<p>How constants differ from immutable variables:</p>
+<ul>
+  <li>They use <code>const</code> instead of <code>let</code>, and <code>mut</code> is never allowed: a constant is always immutable.</li>
+  <li><strong>The type annotation is required.</strong> Here, <code>: u32</code> can't be left out.</li>
+  <li>They can be declared in any scope, <strong>including the global scope</strong>, which <code>let</code> cannot. They are valid for the entire time the program runs.</li>
+  <li>The value must be computable at compile time. <code>60 * 60 * 3</code> is fine; the result of a function call made at runtime is not.</li>
+  <li>The naming convention is <code>UPPER_SNAKE_CASE</code>, as in Java.</li>
+</ul>
+<p>The Java equivalent is <code>static final int THREE_HOURS_IN_SECONDS = 60 * 60 * 3;</code>.</p>
+
+<h3>Shadowing</h3>
+<p>You can declare a new variable with the same name as an earlier one. The new variable <em>shadows</em> the old one: from that point on, the name refers to the new value. Java doesn't allow this within one scope.</p>
+<pre><code>let y = 5;
+let y = y + 1;              // a new y (6), shadowing the old one
+{
+    let y = y * 2;          // shadows only inside this block
+    println!("inner y = {y}");   // inner y = 12
+}
+println!("outer y = {y}");       // outer y = 6</code></pre>
+<p>Shadowing differs from <code>mut</code> in two ways:</p>
+<ol>
+  <li>Each <code>let</code> creates a <strong>new</strong> variable, and the result is still immutable.</li>
+  <li><strong>The type can change</strong>, because it is a new variable. A <code>mut</code> variable can never change its type:</li>
+</ol>
+<pre><code>let spaces = "   ";         // &amp;str (a string slice)
+let spaces = spaces.len();  // usize — fine: new variable, new type
+
+let mut spaces = "   ";
+spaces = spaces.len();      // error[E0308]: mismatched types
+                            //   expected `&amp;str`, found `usize`</code></pre>
+<p>This is idiomatic for converting a value in steps under one name. You will see things like <code>let port: u16 = port.parse()?;</code> in real services, instead of Java-style <code>portStr</code> / <code>portInt</code> pairs.</p>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html">Book §3.1 Variables and Mutability</a></p>
+
+<h2 id="types">5 · Data types</h2>
+<p>Rust is <em>statically typed</em>: every type must be known at compile time. The compiler <em>infers</em> most of them (like Java's <code>var</code>, but more powerful). When more than one type is possible, you must add an annotation:</p>
+<pre><code>let guess: u32 = "42".parse().expect("Not a number!");
+// without ": u32" → error[E0284]: type annotations needed</code></pre>
+<p>Types fall into two groups: <strong>scalar</strong> types (a single value) and <strong>compound</strong> types (several values grouped together).</p>
+
+<h3>Integers</h3>
+<table>
+<caption>Integer types (Book Table 3-1)</caption>
+<thead><tr><th scope="col">Size</th><th scope="col">Signed</th><th scope="col">Unsigned</th><th scope="col">Java</th></tr></thead>
+<tbody>
+<tr><td>8-bit</td><td><code>i8</code></td><td><code>u8</code></td><td><code>byte</code> (signed only)</td></tr>
+<tr><td>16-bit</td><td><code>i16</code></td><td><code>u16</code></td><td><code>short</code></td></tr>
+<tr><td>32-bit</td><td><code>i32</code></td><td><code>u32</code></td><td><code>int</code></td></tr>
+<tr><td>64-bit</td><td><code>i64</code></td><td><code>u64</code></td><td><code>long</code></td></tr>
+<tr><td>128-bit</td><td><code>i128</code></td><td><code>u128</code></td><td>(none)</td></tr>
+<tr><td>CPU word size</td><td><code>isize</code></td><td><code>usize</code></td><td>(none)</td></tr>
+</tbody>
+</table>
+<ul>
+  <li><strong>Java has no unsigned types; Rust has them all.</strong> A signed <code>iN</code> holds −2<sup>N−1</sup> to 2<sup>N−1</sup>−1 (two's complement); an unsigned <code>uN</code> holds 0 to 2<sup>N</sup>−1, so <code>u8</code> is 0–255.</li>
+  <li><code>isize</code> and <code>usize</code> are 64 bits on a 64-bit machine. <strong><code>usize</code> is the type for indexes and lengths</strong>: <code>.len()</code> returns <code>usize</code>, and you index arrays with a <code>usize</code>.</li>
+  <li>If nothing else decides the type, an integer is an <code>i32</code>.</li>
+</ul>
+<table>
+<caption>Integer literals (Book Table 3-2)</caption>
+<thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">Note</th></tr></thead>
+<tbody>
+<tr><td>Decimal</td><td><code>98_222</code></td><td><code>_</code> is a visual separator, as in Java</td></tr>
+<tr><td>Hex</td><td><code>0xff</code></td><td></td></tr>
+<tr><td>Octal</td><td><code>0o77</code></td><td>Java writes <code>077</code>; Rust needs the <code>o</code></td></tr>
+<tr><td>Binary</td><td><code>0b1111_0000</code></td><td></td></tr>
+<tr><td>Byte (<code>u8</code> only)</td><td><code>b'A'</code></td><td>Equals 65</td></tr>
+</tbody>
+</table>
+<p>You can put the type on the literal itself: <code>57u8</code>, <code>0u64</code>.</p>
+
+<h3>Integer overflow: a bug, not a silent wrap</h3>
+<p>Java's <code>int</code> wraps around silently when it overflows. In Rust, it depends on the build:</p>
+<ul>
+  <li><strong>Debug build</strong> (<code>cargo run</code>, <code>cargo test</code>): overflow is checked, and the program <em>panics</em>, meaning it stops with an error message.</li>
+  <li><strong>Release build</strong> (<code>--release</code>): no check. The value wraps around in two's complement, so for a <code>u8</code>, 256 becomes 0 and 257 becomes 1.</li>
+</ul>
+<p>Relying on wrapping is considered an error. When overflow is possible, say what you want in the code using one of four families of methods:</p>
+<pre><code>250u8.wrapping_add(10)      // 4            wrap, in every build
+250u8.checked_add(10)       // None         Option: None on overflow (Some(x) otherwise)
+250u8.overflowing_add(10)   // (4, true)    the wrapped value plus a did-it-overflow flag
+250u8.saturating_add(10)    // 255          clamp at the type's min/max</code></pre>
+<p>Java's closest equivalent is <code>Math.addExact</code>, which throws. Rust's <code>checked_add</code> returns an <code>Option</code> instead of throwing. Options are the subject of Day 6.</p>
+
+<h3>Floating point, arithmetic, booleans, characters</h3>
+<ul>
+  <li><strong>Floats:</strong> <code>f32</code> and <code>f64</code> (IEEE-754, like Java's <code>float</code>/<code>double</code>). <code>f64</code> is the default, because on modern CPUs it is about as fast as <code>f32</code> and more precise. All floats are signed.</li>
+  <li><strong>Arithmetic:</strong> <code>+ - * / %</code>. Integer division truncates toward zero, so <code>-7 / 2</code> is <code>-3</code>, the same as Java. <code>43 % 5</code> is <code>3</code>.</li>
+  <li><strong><code>bool</code>:</strong> <code>true</code> / <code>false</code>, one byte.</li>
+  <li><strong><code>char</code>:</strong> written in single quotes (<code>'z'</code>, <code>'🦀'</code>). <strong>Rust's <code>char</code> is 4 bytes and holds one Unicode scalar value</strong>: any code point from U+0000 to U+D7FF or U+E000 to U+10FFFF. Java's <code>char</code> is a 2-byte UTF-16 code unit, so an emoji like 🦀 needs two Java <code>char</code>s but only one Rust <code>char</code>. String literals use double quotes. Strings themselves are covered on Day 9.</li>
+</ul>
+
+<h3>Tuples</h3>
+<p>A tuple groups a fixed number of values that can have different types. Java has no built-in tuple; you would write a small <code>record</code> instead.</p>
+<pre><code>let tup: (i32, f64, u8) = (500, 6.4, 1);
+let (a, b, c) = tup;          // destructuring: a=500, b=6.4, c=1
+let first = tup.0;            // access by position: 500</code></pre>
+<p>The empty tuple <code>()</code> is called <strong>unit</strong>. It is both a type and its only value. An expression that returns nothing else returns <code>()</code>. It is Rust's <code>void</code>, except that it is a real value you can store or compare.</p>
+
+<h3>Arrays</h3>
+<pre><code>let a = [1, 2, 3, 4, 5];        // type [i32; 5]
+let a: [i32; 5] = [1, 2, 3, 4, 5];
+let zeros = [0u8; 4];           // [0, 0, 0, 0]: value; count
+let first = a[0];</code></pre>
+<ul>
+  <li><strong>The length is part of the type</strong>: <code>[i32; 5]</code> and <code>[i32; 6]</code> are different types. Arrays can never grow or shrink.</li>
+  <li>An array lives on the <strong>stack</strong>, not the heap. Java arrays are always heap objects.</li>
+  <li>For a list that can grow, use <code>Vec&lt;T&gt;</code>, Rust's <code>ArrayList</code>. The Book's advice: if you're unsure which to use, use a vector. Vectors are covered on Day 9.</li>
+  <li><strong>Every index is bounds-checked at runtime.</strong> An out-of-range index panics instead of reading whatever memory is there. Java does the same check, but throws an <code>ArrayIndexOutOfBoundsException</code> instead:</li>
+</ul>
+<pre class="out"><code><span class="err">thread 'main' panicked at src/main.rs:4:20:
+index out of bounds: the len is 5 but the index is 10</span></code></pre>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch03-02-data-types.html">Book §3.2 Data Types</a></p>
+
+<h2 id="functions">6 · Functions, statements, and expressions</h2>
+<pre><code>fn main() {
+    print_labeled_measurement(5, 'h');   // The measurement is: 5h
+}
+
+fn print_labeled_measurement(value: i32, unit_label: char) {
+    println!("The measurement is: {value}{unit_label}");
+}</code></pre>
+<ul>
+  <li>Functions are declared with <code>fn</code>. Function and variable names use <code>snake_case</code>, not Java's <code>camelCase</code>.</li>
+  <li><strong>Every parameter must have a type annotation.</strong> This is a deliberate choice: types in signatures mean the compiler rarely needs them anywhere else, and it can give better error messages.</li>
+  <li>The order of definitions doesn't matter. <code>main</code> can call a function defined below it.</li>
+  <li>The return type goes after an arrow: <code>fn five() -&gt; i32</code>.</li>
+</ul>
+
+<h3>Statements and expressions: the key idea of this chapter</h3>
+<p>Rust is an <em>expression-based</em> language, and this is the biggest syntax shift from Java.</p>
+<ul>
+  <li>A <strong>statement</strong> performs an action and <strong>has no value</strong>. <code>let y = 6;</code> is a statement, and so is a function definition.</li>
+  <li>An <strong>expression</strong> evaluates to a value. <code>5 + 6</code>, a function call, a macro call, <code>if</code>, and a <code>{ }</code> block are all expressions.</li>
+</ul>
+<p>Because <code>let</code> is a statement, you cannot write <code>let x = (let y = 6);</code>. The compiler says <code>expected expression, found 'let' statement</code>. For the same reason, Java's <code>x = y = 6</code> chaining doesn't exist in Rust.</p>
+<p>A block is an expression, and its value is its last expression:</p>
+<pre><code>let y = {
+    let x = 3;
+    x + 1        // ← NO semicolon: this is the block's value
+};               // y == 4</code></pre>
+<p><strong>The semicolon rule:</strong> an expression has no semicolon at the end. Adding one turns it into a statement, and then it no longer produces a value.</p>
+
+<h3>Return values</h3>
+<p>A function returns the value of its body's final expression. Use <code>return</code> only to leave early.</p>
+<pre><code>fn five() -&gt; i32 {
+    5                    // returns 5
+}
+
+fn to_celsius(f: f64) -&gt; f64 {
+    (f - 32.0) * 5.0 / 9.0
+}</code></pre>
+<p>The most common first-week error is adding a semicolon to the last line:</p>
+<pre class="out"><code><span class="err">error[E0308]: mismatched types</span>
+16 | fn to_celsius(f: f64) -&gt; f64 {
+   |    ----------            ^^^ expected `f64`, found `()`
+   |    |
+   |    implicitly returns `()` as its body has no tail or `return` expression
+17 |     (f - 32.0) * 5.0 / 9.0;
+   |                           - help: remove this semicolon to return this value</code></pre>
+<p>Read it as: the body ends in a statement, so it evaluates to unit <code>()</code>, which doesn't match <code>f64</code>.</p>
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Think of every Rust block as a Java 14+ <code>switch</code> expression with an implicit <code>yield</code> on its last line. Writing <code>return x;</code> at the end of a Rust function compiles, but it isn't idiomatic, and <code>cargo clippy</code> (Day 28) will flag it.</p>
+</div>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch03-03-how-functions-work.html">Book §3.3 Functions</a></p>
+
+<h2 id="comments">7 · Comments</h2>
+<pre><code>// A line comment. For several lines,
+// start each line with //.
+let lucky_number = 7; // a comment can also end a line of code</code></pre>
+<p>The Book uses <code>//</code> line comments throughout, usually on their own line above the code they describe. Rust also has <em>documentation comments</em> (<code>///</code>), which tools turn into HTML docs, like Javadoc. They come with publishing crates on Day 15.</p>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch03-04-comments.html">Book §3.4 Comments</a></p>
+
+<h2 id="control">8 · Control flow: <code>if</code> and loops</h2>
+
+<h3><code>if</code> expressions</h3>
+<pre><code>let number = 6;
+if number % 4 == 0 {
+    println!("divisible by 4");
+} else if number % 3 == 0 {
+    println!("divisible by 3");      // this one runs
+} else {
+    println!("not divisible by 4 or 3");
+}</code></pre>
+<ul>
+  <li>The condition needs no parentheses, but the braces are required.</li>
+  <li>The condition <strong>must be a <code>bool</code></strong>. Rust never converts other types to <code>bool</code> automatically, so <code>if number { … }</code> fails with <code>E0308: expected 'bool', found integer</code>. This is the same rule as Java.</li>
+  <li>For long <code>else if</code> chains, Rust has a better tool called <code>match</code> (Day 6).</li>
+</ul>
+<p><strong><code>if</code> is an expression</strong>, so it can sit on the right of a <code>let</code>. It replaces Java's ternary <code>?:</code>, which Rust doesn't have:</p>
+<pre><code>let label = if c &gt; 37.5 { "fever" } else { "normal" };</code></pre>
+<p>Every branch (the Book calls them <em>arms</em>) must produce the <strong>same type</strong>. <code>if condition { 5 } else { "six" }</code> fails with <code>E0308: 'if' and 'else' have incompatible types</code>, because the compiler must know the type of <code>number</code> at compile time.</p>
+
+<h3>Three kinds of loop: <code>loop</code>, <code>while</code>, <code>for</code></h3>
+<p><strong><code>loop</code></strong> repeats forever until you <code>break</code>. Unlike Java's <code>while (true)</code>, <strong><code>break</code> can return a value</strong>, because <code>loop</code> is an expression. This is useful for retry logic:</p>
+<pre><code>let mut counter = 0;
+let result = loop {
+    counter += 1;
+    if counter == 10 {
+        break counter * 2;     // the loop evaluates to 20
+    }
+};</code></pre>
+<p><code>continue</code> skips to the next iteration, as in Java.</p>
+<p><strong>Loop labels</strong> pick which loop <code>break</code> or <code>continue</code> applies to. Java has labels too (<code>outer:</code>); in Rust, labels start with a single quote:</p>
+<pre><code>'outer: for i in 0..3 {
+    for j in 0..3 {
+        if i + j == 3 {
+            break 'outer;      // leaves both loops
+        }
+        println!("i={i} j={j}");
+    }
+}</code></pre>
+<p><strong><code>while</code></strong> works exactly as in Java:</p>
+<pre><code>let mut n = 3;
+while n != 0 {
+    println!("{n}!");
+    n -= 1;
+}</code></pre>
+<p><strong><code>for</code></strong> iterates over a collection or a range, like Java's enhanced <code>for (x : xs)</code>. <strong>Rust has no C-style <code>for (int i = 0; i &lt; n; i++)</code>.</strong> You use a range instead:</p>
+<pre><code>for element in [10, 20, 30] { println!("{element}"); }
+
+for i in 0..3 { }            // 0, 1, 2      (end excluded)
+for i in 1..=3 { }           // 1, 2, 3      (..= includes the end)
+for n in (1..4).rev() { }    // 3, 2, 1      (reversed)</code></pre>
+<p><code>for</code> is the most common loop in Rust, because it can't go out of bounds and stays correct when the collection's size changes. Rustaceans use it even for "do this N times" loops.</p>
+<p class="source"><a href="https://doc.rust-lang.org/book/ch03-05-control-flow.html">Book §3.5 Control Flow</a></p>
+
+<!-- ================================================================== -->
+<h2 id="practice">9 · Practice: break it on purpose (~35 min)</h2>
+<p>Tick each step as you go. The compiler's message is your feedback, so read all of it, including the <code>help:</code> lines.</p>
+<pre><code>cd ~/projects/rust-lang/practice
+cargo new day01 &amp;&amp; cd day01</code></pre>
+<p>Replace <code>src/main.rs</code> with:</p>
+<pre><code>fn main() {
+    let f = 98.6;
+    let c = to_celsius(f);
+    println!("{f}°F = {c:.1}°C");
+
+    let label = if c &gt; 37.5 { "fever" } else { "normal" };
+    println!("label: {label}");
+
+    let input = "42";
+    let input: u32 = input.parse().expect("not a number"); // shadowing: &amp;str → u32
+    println!("doubled: {}", input * 2);
+
+    println!("{}", add_one(255));
+}
+
+fn to_celsius(f: f64) -&gt; f64 {
+    (f - 32.0) * 5.0 / 9.0
+}
+
+fn add_one(x: u8) -&gt; u8 {
+    x + 1
+}</code></pre>
+
+<ol class="steps">
+<li><label class="check"><input type="checkbox" data-key="s1"><span><strong>Predict, then <code>cargo run</code>.</strong> Write down what you expect the last line to do, then run it. You should see:</span></label>
+<pre class="out"><code>98.6°F = 37.0°C
+label: normal
+doubled: 84
+<span class="err">thread 'main' panicked at src/main.rs:21:5:
+attempt to add with overflow</span></code></pre></li>
+<li><label class="check"><input type="checkbox" data-key="s2"><span><strong>Run <code>cargo run --release</code>.</strong> The last line now prints <code>0</code>. It's the same code with different overflow behaviour (<a href="#types">section 5</a>). Which kind of build do your tests run in?</span></label></li>
+<li><label class="check"><input type="checkbox" data-key="s3"><span><strong>Add a semicolon</strong> after <code>(f - 32.0) * 5.0 / 9.0</code>, then run <code>cargo check</code>. Match the error against <a href="#functions">section 6</a>, then undo the change.</span></label></li>
+<li><label class="check"><input type="checkbox" data-key="s4"><span><strong>Reassign without <code>mut</code>:</strong> add <code>input = 7;</code> after the <code>doubled</code> line. Read <code>E0384</code> and the fix it suggests, then undo the change.</span></label></li>
+<li><label class="check"><input type="checkbox" data-key="s5"><span><strong>Make overflow explicit.</strong> Change <code>add_one</code> to return <code>Option&lt;u8&gt;</code> using <code>x.checked_add(1)</code>. Print the results with <code>{:?}</code> and call it with <code>255</code> and <code>41</code>. Expected output: <code>None</code> and <code>Some(42)</code>.</span></label></li>
+<li><label class="check"><input type="checkbox" data-key="s6"><span><strong>Index out of bounds:</strong> add <code>let a = [1, 2, 3];</code> and print <code>a[i]</code>, where <code>let i: usize = "10".parse().unwrap();</code>. Predict the panic message, then run. (Why parse the index from a string? A literal <code>a[10]</code> is caught at compile time instead. Try it.)</span></label></li>
+<li><label class="check"><input type="checkbox" data-key="s7"><span><strong>Write it yourself:</strong> <code>fn fib(n: u32) -&gt; u64</code> using a <code>for</code> loop over a range, with no recursion. Print <code>fib(0)</code> to <code>fib(9)</code> with a second <code>for</code> loop. Target output: <code>0 1 1 2 3 5 8 13 21 34</code>.</span></label></li>
+<li><label class="check"><input type="checkbox" data-key="s8"><span><strong>Read the explanation of any error:</strong> run <code>rustc --explain E0308</code>. Every error code has a long-form explanation, and checking it is a habit worth building now.</span></label></li>
+</ol>
+
+<!-- ================================================================== -->
+<h2 id="quiz">10 · Check yourself</h2>
+<p>Answer from memory first, without scrolling up. Retrieving the answer, rather than re-reading it, is what moves it into long-term memory.</p>
+
+<div class="quiz" data-answer="0">
+  <p class="q">1. What happens with <code>let x = 5; x = 6;</code>?</p>
+  <div class="options">
+    <button>Compile error: x is immutable</button>
+    <button>Reassigns x to six silently</button>
+    <button>Runtime panic on second assignment</button>
+    <button>Warning only, then program runs</button>
+  </div>
+  <div class="explain" hidden><code>let</code> variables are immutable by default (error E0384). Opt in to reassignment with <code>let mut x</code>.</div>
+</div>
+
+<div class="quiz" data-answer="2">
+  <p class="q">2. What is the value of <code>y</code> in <code>let y = { let x = 3; x + 1 };</code>?</p>
+  <div class="options">
+    <button>3</button>
+    <button>()</button>
+    <button>4</button>
+    <button>Error</button>
+  </div>
+  <div class="explain" hidden>The block evaluates to its last expression, <code>x + 1</code>, because that line has no semicolon.</div>
+</div>
+
+<div class="quiz" data-answer="1">
+  <p class="q">3. What happens with <code>fn plus_one(x: i32) -&gt; i32 { x + 1; }</code>?</p>
+  <div class="options">
+    <button>Returns x plus one as expected</button>
+    <button>Compile error: body evaluates to unit</button>
+    <button>Returns zero because semicolon discards it</button>
+    <button>Runtime panic when the function returns</button>
+  </div>
+  <div class="explain" hidden>The semicolon makes <code>x + 1</code> a statement, so the body evaluates to <code>()</code> instead of an <code>i32</code>: error E0308.</div>
+</div>
+
+<div class="quiz" data-answer="3">
+  <p class="q">4. A <code>u8</code> holding 255 (known only at runtime) is incremented in a <code>cargo run</code> debug build. What happens?</p>
+  <div class="options">
+    <button>Value silently wraps to zero</button>
+    <button>Value saturates and stays 255</button>
+    <button>Type is promoted to u16</button>
+    <button>Program panics: arithmetic overflow detected</button>
+  </div>
+  <div class="explain" hidden>Debug builds check for overflow and panic. Only <code>--release</code> builds wrap, whereas Java always wraps.</div>
+</div>
+
+<div class="quiz" data-answer="1">
+  <p class="q">5. Is <code>let spaces = "   "; let spaces = spaces.len();</code> valid?</p>
+  <div class="options">
+    <button>Compile error: cannot change type</button>
+    <button>Valid: new variable, new type</button>
+    <button>Valid only when declared mut</button>
+    <button>Runtime error: type mismatch occurs</button>
+  </div>
+  <div class="explain" hidden>Shadowing creates a new variable, so the type can change. <code>mut</code> would <em>not</em> allow this, because a mutable variable keeps its type.</div>
+</div>
+
+<div class="quiz" data-answer="2">
+  <p class="q">6. Which command gives the fastest compile feedback without producing a binary?</p>
+  <div class="options">
+    <button>cargo build</button>
+    <button>cargo run</button>
+    <button>cargo check</button>
+    <button>cargo test</button>
+  </div>
+  <div class="explain" hidden><code>cargo check</code> type-checks the code without generating machine code, so it is much faster than <code>cargo build</code>.</div>
+</div>
+
+<div class="quiz" data-answer="3">
+  <p class="q">7. What is <code>r</code> after <code>let mut n = 0; let r = loop { n += 1; if n == 3 { break n * 2; } };</code>?</p>
+  <div class="options">
+    <button>()</button>
+    <button>3</button>
+    <button>Error</button>
+    <button>6</button>
+  </div>
+  <div class="explain" hidden><code>loop</code> is an expression. <code>break value</code> leaves the loop and makes <code>value</code> the result of the loop expression.</div>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q">8. How big is a Rust <code>char</code>, and what does it hold?</p>
+  <div class="options">
+    <button>4 bytes: one Unicode scalar</button>
+    <button>2 bytes: one UTF-16 unit</button>
+    <button>1 byte: one ASCII character</button>
+    <button>Varies: one UTF-8 sequence</button>
+  </div>
+  <div class="explain" hidden>Rust's <code>char</code> is 4 bytes and can hold any Unicode scalar value, including 🦀. Java's <code>char</code> is a 2-byte UTF-16 code unit.</div>
+</div>
+
+<p class="quiz-score" aria-live="polite"></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Is anything unclear, or is there a compiler message you can't decode? Ask me in the terminal, and paste the error exactly as it appears. Good follow-up questions for today: <em>"Why did Rust choose immutable by default?"</em>, <em>"When would I use <code>wrapping_add</code> on purpose?"</em>, or <em>"Why are arrays on the stack, and does it matter for a web service?"</em> When you're done, tell me your quiz score and which step surprised you. That sets tomorrow's pace.</p>
+</div>
+
+<h2>Next</h2>
+<p><strong>Before you move on:</strong> tick the <a href="../days/day-01.html#pass">Day 1 pass expectations</a>.</p>
+<p><strong><a href="../days/day-02.html">Day 2</a>:</strong> the guessing game (Book chapter 2), taught in full. It covers your first dependency, your first <code>match</code>, and a first look at <code>Result</code>. Keep the <a href="../reference/java-to-rust.html">Java → Rust cheat sheet</a> and the <a href="../reference/glossary.html">glossary</a> open; both grow each day.</p>
+
+<footer>Code on this page was compiled and run on stable Rust 1.100.1, edition 2024. Sources: <a href="https://doc.rust-lang.org/book/ch01-00-getting-started.html">Book chapter 1</a>, <a href="https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html">Book chapter 3</a>.</footer>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

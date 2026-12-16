@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 — Borrowing and slices</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-04">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-03.html">← Day 3</a>
+  <a href="day-05.html">Day 5 →</a>
+</nav>
+
+<p class="part">Week 1 · Foundations and ownership · Day 4 of 30</p>
+<h1>Borrowing and slices</h1>
+<p class="subtitle">References, the borrowing rules, <code>&amp;str</code></p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Borrowing lets functions use data without taking ownership. Handlers in Week 4 receive borrowed data constantly.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 4 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>&amp;T</code> borrows read-only; <code>&amp;mut T</code> borrows for writing. Borrowing never takes ownership.</li>
+  <li>The rule: at any moment, <em>either</em> one <code>&amp;mut</code> <em>or</em> any number of <code>&amp;</code> references to a value.</li>
+  <li>References must always be valid: the compiler rejects a reference that would outlive its data (no dangling pointers).</li>
+  <li>A borrow lasts until its last use, not to the end of the scope.</li>
+  <li>Slices borrow part of a collection: <code>&amp;s[0..5]</code> is a <code>&amp;str</code>; <code>&amp;a[1..3]</code> is a <code>&amp;[T]</code>. String literals are <code>&amp;str</code>.</li>
+  <li>Prefer <code>&amp;str</code> parameters over <code>&amp;String</code>: they accept both <code>String</code>s and literals.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>The rule is a compile-time read-write lock. It turns Java's <code>ConcurrentModificationException</code> and aliasing bugs (two references, one mutates) into compile errors.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Holding a reference into a <code>Vec</code> and then pushing to it → E0502.</li>
+  <li>Two simultaneous <code>&amp;mut</code> → E0499.</li>
+  <li>Returning a reference to a local variable → missing lifetime error; return the owned value instead.</li>
+  <li>Slicing a <code>String</code> in the middle of a multi-byte character panics.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Write <code>fn first_word(s: &amp;str) -&gt; &amp;str</code>. Reproduce the Book's <code>s.clear()</code>-while-borrowed bug and read the error. Do the Brown edition §4.2–4.3 quizzes.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can state the borrowing rules: one <code>&amp;mut</code> XOR many <code>&amp;</code>, and references always valid.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can choose between taking <code>T</code>, <code>&amp;T</code> or <code>&amp;mut T</code> as a parameter and justify it.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can read E0499 / E0502 and fix them by reordering or shortening borrows.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can write a function that takes <code>&amp;str</code> and returns a slice of it.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p5"><span>I completed the Brown edition §4.2–4.3 quizzes.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://rust-book.cs.brown.edu/ch04-02-references-and-borrowing.html">Book §4.2 References and Borrowing (Brown edition)</a> · <a href="https://rust-book.cs.brown.edu/ch04-04-slices.html">Book §4.3 The Slice Type (Brown edition)</a> · <a href="https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html">Book §4.2–4.3 (official)</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-03.html">← Day 3</a> <a href="day-05.html">Day 5 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

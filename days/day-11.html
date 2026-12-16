@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11 — Generics and traits</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-11">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-10.html">← Day 10</a>
+  <a href="day-12.html">Day 12 →</a>
+</nav>
+
+<p class="part">Week 2 · Idiomatic Rust · Day 11 of 30</p>
+<h1>Generics and traits</h1>
+<p class="subtitle">Interfaces done differently</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Traits are how you define seams — e.g. a <code>Repository</code> trait with in-memory and database implementations.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 11 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Generic functions, structs, enums and <code>impl</code> blocks; <code>impl Point&lt;f32&gt;</code> adds methods only for one concrete type.</li>
+  <li><em>Monomorphization</em>: the compiler generates a copy per concrete type, so generics cost nothing at runtime.</li>
+  <li>Define a trait, implement it with <code>impl Summary for Tweet</code>; default method implementations.</li>
+  <li><em>Orphan rule</em>: you can implement a trait for a type only if the trait or the type is local to your crate.</li>
+  <li>Trait bounds: <code>fn notify(item: &amp;impl Summary)</code>, <code>&lt;T: Summary + Display&gt;</code>, <code>where</code> clauses.</li>
+  <li>Return <code>impl Trait</code> (one concrete type only); blanket implementations like <code>impl&lt;T: Display&gt; ToString for T</code>.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Traits ≈ interfaces with default methods, but you can implement your own trait for existing types (even <code>i32</code>). No type erasure: generic code is specialised per type.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Missing bounds → E0369 / E0599 (e.g. comparing <code>T</code> without <code>PartialOrd</code>).</li>
+  <li>Returning two different types from an <code>impl Trait</code> function.</li>
+  <li>Reaching for generics when a concrete type would do.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Define <code>trait UserRepository { fn find(&amp;self, id: u32) -&gt; Option&lt;&amp;User&gt;; fn add(&amp;mut self, user: User); }</code>, implement <code>InMemoryUserRepository</code> on a <code>HashMap</code>, and write a generic <code>fn greet&lt;R: UserRepository&gt;(repo: &amp;R, id: u32) -&gt; String</code>.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can write a generic function with trait bounds and a <code>where</code> clause.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can define a trait with a default method and implement it for two types.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can explain monomorphization vs Java type erasure.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can state the orphan rule and give one thing it forbids.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch10-01-syntax.html">Book §10.1 Generic Data Types</a> · <a href="https://doc.rust-lang.org/book/ch10-02-traits.html">Book §10.2 Traits</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-10.html">← Day 10</a> <a href="day-12.html">Day 12 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

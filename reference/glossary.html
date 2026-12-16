@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — Rust for Backend Services</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="roadmap.html">Roadmap</a>
+  <a href="glossary.html">Glossary</a>
+  <a href="java-to-rust.html">Java → Rust</a>
+</nav>
+
+<h1>Glossary</h1>
+<p class="subtitle">The course's agreed vocabulary. Lessons use these terms exactly as defined here.</p>
+
+<dl class="glossary">
+  <dt>arm <span class="day-tag">Day 1</span></dt>
+  <dd>One branch of an <code>if</code> (later, of a <code>match</code>). All arms of an expression must produce the same type.</dd>
+
+  <dt>array <span class="day-tag">Day 1</span></dt>
+  <dd>Fixed-length, same-type sequence on the stack, type <code>[T; N]</code>. Length is part of the type. Indexes are bounds-checked at runtime.</dd>
+
+  <dt>binding <span class="day-tag">Day 1</span></dt>
+  <dd>A name bound to a value with <code>let</code>. Rust says "binding" where Java says "variable", because by default it cannot be reassigned.</dd>
+
+  <dt>Cargo <span class="day-tag">Day 1</span></dt>
+  <dd>Rust's build tool and package manager: creates, builds, tests, and runs projects, and fetches dependencies. <a href="https://doc.rust-lang.org/book/ch01-03-hello-cargo.html">Book §1.3</a></dd>
+
+  <dt><code>Cargo.toml</code> / <code>Cargo.lock</code> <span class="day-tag">Day 1</span></dt>
+  <dd>The manifest (like <code>pom.xml</code>) and the record of exact resolved dependency versions. Cargo maintains the lock file; do not edit it by hand.</dd>
+
+  <dt>crate <span class="day-tag">Day 1</span></dt>
+  <dd>Rust's unit of compilation and distribution — a binary or a library. Published crates live on crates.io. Defined fully on Day 8.</dd>
+
+  <dt>debug / release build <span class="day-tag">Day 1</span></dt>
+  <dd><code>cargo build</code> (unoptimised, overflow checks on, output in <code>target/debug</code>) vs <code>cargo build --release</code> (optimised, overflow wraps, output in <code>target/release</code>).</dd>
+
+  <dt>edition <span class="day-tag">Day 1</span></dt>
+  <dd>A set of language idioms chosen per crate in <code>Cargo.toml</code>, e.g. <code>edition = "2024"</code>. Crates on different editions interoperate. <a href="https://doc.rust-lang.org/book/appendix-05-editions.html">Book App. E</a></dd>
+
+  <dt>expression / statement <span class="day-tag">Day 1</span></dt>
+  <dd>An expression evaluates to a value (<code>x + 1</code>, a block, an <code>if</code>). A statement performs an action and has no value (<code>let y = 6;</code>, or any expression ending in <code>;</code>). <a href="https://doc.rust-lang.org/book/ch03-03-how-functions-work.html">Book §3.3</a></dd>
+
+  <dt>constant (<code>const</code>) <span class="day-tag">Day 1</span></dt>
+  <dd>Always-immutable value with a mandatory type, computed at compile time, allowed in global scope. <code>UPPER_SNAKE_CASE</code>.</dd>
+
+  <dt>loop label <span class="day-tag">Day 1</span></dt>
+  <dd>A name like <code>'outer</code> on a loop so <code>break 'outer</code> / <code>continue 'outer</code> can target it.</dd>
+
+  <dt>macro <span class="day-tag">Day 1</span></dt>
+  <dd>Code that generates code at compile time. Called with a <code>!</code>, e.g. <code>println!</code>. Written by you on Day 20.</dd>
+
+  <dt><code>mut</code> <span class="day-tag">Day 1</span></dt>
+  <dd>Keyword that makes a binding reassignable: <code>let mut count = 0;</code>.</dd>
+
+  <dt>panic <span class="day-tag">Day 1</span></dt>
+  <dd>The program stops with an error message, e.g. on integer overflow in a debug build. Roughly an uncaught <code>RuntimeException</code>; covered on Day 10.</dd>
+
+  <dt>range <span class="day-tag">Day 1</span></dt>
+  <dd><code>a..b</code> (end excluded) or <code>a..=b</code> (end included); what <code>for</code> iterates over instead of a C-style counter.</dd>
+
+  <dt>rust-analyzer <span class="day-tag">Day 1</span></dt>
+  <dd>Rust's official language server: completion, inline types and errors in your editor.</dd>
+
+  <dt>rustup <span class="day-tag">Day 1</span></dt>
+  <dd>The toolchain installer and version manager (like SDKMAN! for JDKs).</dd>
+
+  <dt>shadowing <span class="day-tag">Day 1</span></dt>
+  <dd>Declaring a new binding with the same name as an earlier one. The new binding hides the old and may have a different type. <a href="https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#shadowing">Book §3.1</a></dd>
+
+  <dt>scalar / compound type <span class="day-tag">Day 1</span></dt>
+  <dd>Scalar: one value (integers, floats, <code>bool</code>, <code>char</code>). Compound: several values grouped (tuples, arrays).</dd>
+
+  <dt>tuple <span class="day-tag">Day 1</span></dt>
+  <dd>Fixed-size group of values of possibly different types, e.g. <code>(i32, f64)</code>. Destructure with <code>let (a, b) = t;</code> or index with <code>t.0</code>.</dd>
+
+  <dt>unit type <code>()</code> <span class="day-tag">Day 1</span></dt>
+  <dd>The empty tuple: a type with exactly one value, also written <code>()</code>. What a block or function evaluates to when it has no final expression — Rust's <code>void</code>, but a real value.</dd>
+
+  <dt><code>usize</code> / <code>isize</code> <span class="day-tag">Day 1</span></dt>
+  <dd>Integers the size of a machine pointer (64-bit on a 64-bit machine). <code>usize</code> is the type for lengths and indexes.</dd>
+</dl>
+</main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16 — Rc, RefCell and reference cycles</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-16">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-15.html">← Day 15</a>
+  <a href="day-17.html">Day 17 →</a>
+</nav>
+
+<p class="part">Week 3 · The advanced core · Day 16 of 30</p>
+<h1><code>Rc</code>, <code>RefCell</code> and reference cycles</h1>
+<p class="subtitle">Shared ownership, interior mutability</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Know these tools — and when <em>not</em> to use them. Java-shaped designs often reach for them first; idiomatic Rust uses them sparingly.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 16 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>Rc&lt;T&gt;</code>: several owners via reference counting; <code>Rc::clone</code> increments the count; single-threaded only; gives shared (immutable) access.</li>
+  <li><code>RefCell&lt;T&gt;</code>: <em>interior mutability</em> — borrowing rules checked at runtime; <code>borrow()</code> / <code>borrow_mut()</code>; violations panic.</li>
+  <li><code>Rc&lt;RefCell&lt;T&gt;&gt;</code>: shared and mutable, single-threaded.</li>
+  <li>Cycles of <code>Rc</code> leak memory; break them with <code>Weak&lt;T&gt;</code> (<code>Rc::downgrade</code>, <code>upgrade()</code> returns <code>Option</code>).</li>
+  <li>Typical tree: children owned with <code>Rc</code>, parent pointer as <code>Weak</code>.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Java's default is shared mutable references with a GC that collects cycles. In Rust that is opt-in, explicit, and cycles are your job.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Wrapping everything in <code>Rc&lt;RefCell&lt;…&gt;&gt;</code> to escape the borrow checker.</li>
+  <li>Runtime panic <em>already mutably borrowed</em>.</li>
+  <li><code>Rc</code> across threads: it isn't <code>Send</code> (use <code>Arc</code>, Day 17).</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Build the Book's tree with <code>Weak</code> parent links. Then redesign one of your earlier exercises that used <code>Rc&lt;RefCell&gt;</code>-style sharing to use plain ownership or IDs instead.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can explain what <code>Rc</code>, <code>RefCell</code> and <code>Weak</code> each solve.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can predict when a <code>RefCell</code> borrow will panic.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can explain how an <code>Rc</code> cycle leaks and how <code>Weak</code> prevents it.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can name an ownership-based alternative to <code>Rc&lt;RefCell&lt;T&gt;&gt;</code>.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch15-04-rc.html">Book §15.4–15.6</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-15.html">← Day 15</a> <a href="day-17.html">Day 17 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

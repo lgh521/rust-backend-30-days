@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14 — Closures and iterators; finish minigrep</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-14">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-13.html">← Day 13</a>
+  <a href="day-15.html">Day 15 →</a>
+</nav>
+
+<p class="part">Week 2 · Idiomatic Rust · Day 14 of 30</p>
+<h1>Closures and iterators; finish minigrep</h1>
+<p class="subtitle">Zero-cost functional style + review</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Iterators and closures are everywhere in idiomatic Rust — request handling and data shaping read like Java Streams, with no runtime cost.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 14 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>minigrep: write <code>search</code> test-first, add case-insensitive search via the <code>IGNORE_CASE</code> env var, print errors with <code>eprintln!</code>.</li>
+  <li>Closures: <code>|x| x + 1</code>; types inferred from first use; capture by reference, mutable reference, or by value with <code>move</code>.</li>
+  <li>Fn traits by what a closure does with captures: <code>FnOnce</code> (consumes), <code>FnMut</code> (mutates), <code>Fn</code> (only reads).</li>
+  <li><code>Iterator</code> has one required method, <code>next</code>, and an associated type <code>Item</code>; iterators are lazy.</li>
+  <li><code>iter()</code> (borrow), <code>iter_mut()</code> (mutable borrow), <code>into_iter()</code> (take ownership).</li>
+  <li>Adapters <code>map</code>, <code>filter</code> build new iterators; consumers <code>sum</code>, <code>collect</code> drive them.</li>
+  <li>Iterators compile to the same machine code as hand-written loops (<em>zero-cost abstractions</em>).</li>
+  <li>Review quiz covering days 8–13.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Streams → iterators (also lazy), but with no boxing and no per-element overhead. <code>Function</code>/<code>Consumer</code>/<code>Supplier</code> → closures and the <code>Fn*</code> traits.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Forgetting a consumer: <code>map</code> alone does nothing (compiler warns).</li>
+  <li>Needing <code>move</code> when a closure outlives the current scope (threads, async).</li>
+  <li><code>collect()</code> without a target type → annotation needed.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Finish minigrep through ch. 13 (iterator-based <code>search</code>). Then rewrite the Day 9 median/mode exercise with iterators.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can explain <code>Fn</code> / <code>FnMut</code> / <code>FnOnce</code> and when <code>move</code> is needed.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can turn a <code>for</code> loop into an iterator chain with <code>filter</code>, <code>map</code>, <code>collect</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can explain <code>iter</code> vs <code>iter_mut</code> vs <code>into_iter</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>My minigrep is complete: tests pass, <code>IGNORE_CASE</code> works, errors go to stderr.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p5"><span>I scored at least 80% on the days 8–13 review quiz.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch12-04-testing-the-librarys-functionality.html">Book §12.4–12.6</a> · <a href="https://doc.rust-lang.org/book/ch13-00-functional-features.html">Book ch. 13 Iterators and Closures</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-13.html">← Day 13</a> <a href="day-15.html">Day 15 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

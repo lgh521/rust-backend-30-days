@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6 — Enums, Option and match</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-06">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-05.html">← Day 5</a>
+  <a href="day-07.html">Day 7 →</a>
+</nav>
+
+<p class="part">Week 1 · Foundations and ownership · Day 6 of 30</p>
+<h1>Enums, <code>Option</code> and <code>match</code></h1>
+<p class="subtitle">No <code>null</code>; exhaustive matching</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Enums model states and results precisely. <code>Option</code> and <code>match</code> replace null checks — the source of most Java production NPEs.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 6 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Enum variants can carry different data: <code>enum Message { Quit, Move { x: i32, y: i32 }, Write(String) }</code>.</li>
+  <li>Enums can have <code>impl</code> blocks and methods.</li>
+  <li>There is no <code>null</code>. Absence is <code>Option&lt;T&gt;</code>: <code>Some(value)</code> or <code>None</code>, and the compiler forces you to handle <code>None</code>.</li>
+  <li><code>match</code> is exhaustive: every case must be covered; arms can bind the data inside variants.</li>
+  <li><code>_</code> or a named catch-all handles the rest; <code>()</code> as an arm body does nothing.</li>
+  <li><code>if let</code> handles one pattern concisely; <code>let … else</code> binds or returns early.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Java 21 sealed interfaces + records + pattern-matching <code>switch</code> ≈ Rust enums + <code>match</code>. <code>Optional&lt;T&gt;</code> ≈ <code>Option&lt;T&gt;</code>, except nothing in Rust can be null, so it is enforced.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Non-exhaustive <code>match</code> → E0004 (a feature: it finds the case you forgot).</li>
+  <li>Overusing <code>if let</code> and silently ignoring other variants.</li>
+  <li>Calling <code>.unwrap()</code> everywhere instead of handling <code>None</code>.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Model a <code>Command</code> enum (<code>Get { id }</code>, <code>Create(String)</code>, <code>Delete { id }</code>, <code>Health</code>) and a <code>fn handle(cmd: Command) -&gt; String</code> using <code>match</code>; add <code>fn find(id: u32) -&gt; Option&lt;String&gt;</code> and consume it with <code>match</code>, <code>if let</code> and <code>let … else</code>.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can define an enum whose variants carry different data, with methods.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can explain how <code>Option&lt;T&gt;</code> prevents null bugs and handle it with <code>match</code> and <code>if let</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can write an exhaustive <code>match</code> that binds variant data, and read E0004.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can choose between <code>match</code>, <code>if let</code> and <code>let … else</code> and say why.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch06-00-enums.html">Book ch. 6 Enums and Pattern Matching</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-05.html">← Day 5</a> <a href="day-07.html">Day 7 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

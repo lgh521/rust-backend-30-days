@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 19 — Trait objects and patterns</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-19">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-18.html">← Day 18</a>
+  <a href="day-20.html">Day 20 →</a>
+</nav>
+
+<p class="part">Week 3 · The advanced core · Day 19 of 30</p>
+<h1>Trait objects and patterns</h1>
+<p class="subtitle"><code>dyn Trait</code>; every pattern form</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Choosing static vs dynamic dispatch is a design decision you'll make in every service; patterns make the code read cleanly.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 19 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Trait objects <code>Box&lt;dyn Trait&gt;</code> / <code>&amp;dyn Trait</code> allow mixed concrete types behind one trait, via dynamic dispatch (vtable).</li>
+  <li>Generics are static dispatch (fast, one type per instantiation); <code>dyn</code> is dynamic (flexible, small runtime cost).</li>
+  <li>The Book implements a state pattern twice: OO-style with trait objects, then encoding states as distinct types.</li>
+  <li>Patterns appear in <code>match</code>, <code>if let</code>, <code>while let</code>, <code>for</code>, <code>let</code> and function parameters.</li>
+  <li>Refutable (can fail) vs irrefutable patterns.</li>
+  <li>Syntax: literals, <code>|</code>, ranges <code>1..=5</code>, destructuring structs/enums/tuples, <code>_</code>, <code>..</code>, match guards <code>if</code>, <code>@</code> bindings.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Java interfaces always dispatch dynamically. Rust defaults to static dispatch through generics and makes dynamic dispatch explicit with <code>dyn</code>.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Using <code>dyn</code> where a generic would do.</li>
+  <li>Not every trait can be made into a trait object (e.g. methods returning <code>Self</code> or generic methods).</li>
+  <li>Overlapping range arms in a <code>match</code>.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Implement a <code>Notifier</code> trait with <code>Email</code> and <code>Sms</code> types; store them in <code>Vec&lt;Box&lt;dyn Notifier&gt;&gt;</code>. Then write one <code>match</code> that uses a guard, a range, an <code>@</code> binding and struct destructuring.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can choose between generics and <code>dyn Trait</code> and justify the choice.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can build a heterogeneous collection with <code>Box&lt;dyn Trait&gt;</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can use guards, ranges, <code>@</code> bindings and destructuring in patterns.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain refutable vs irrefutable patterns.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch18-00-oop.html">Book ch. 18 Object-Oriented Programming Features</a> · <a href="https://doc.rust-lang.org/book/ch19-00-patterns.html">Book ch. 19 Patterns and Matching</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-18.html">← Day 18</a> <a href="day-20.html">Day 20 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

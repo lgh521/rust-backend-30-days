@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12 — Lifetimes</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-12">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-11.html">← Day 11</a>
+  <a href="day-13.html">Day 13 →</a>
+</nav>
+
+<p class="part">Week 2 · Idiomatic Rust · Day 12 of 30</p>
+<h1>Lifetimes</h1>
+<p class="subtitle">Proving references stay valid</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Lifetimes have no Java analogue. Understanding them turns the scariest compiler messages into routine fixes.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 12 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>The borrow checker compares how long data lives with how long references to it are used.</li>
+  <li>Annotations like <code>'a</code> describe relationships between references; they never change how long anything lives.</li>
+  <li><code>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str</code>: the result is valid only as long as the shorter-lived input.</li>
+  <li>Structs that hold references need a lifetime parameter: <code>struct Excerpt&lt;'a&gt; { part: &amp;'a str }</code>.</li>
+  <li>Three elision rules let you omit most annotations; methods with <code>&amp;self</code> give the output <code>self</code>'s lifetime.</li>
+  <li><code>'static</code> means "can live for the whole program" (e.g. string literals).</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>In Java the GC keeps objects alive as long as anything points to them. In Rust, the compiler must prove no reference outlives its data — at zero runtime cost.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Returning a reference to a local: return an owned value instead.</li>
+  <li>Adding <code>'static</code> to make an error go away.</li>
+  <li>Putting references in long-lived structs when owning the data is simpler.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Implement <code>longest</code> and a call that fails to compile; explain why. Build <code>Excerpt&lt;'a&gt;</code> from a <code>String</code>. For 5 signatures, write which elision rule applies.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can explain what a lifetime annotation means and what it does not do.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can annotate a function returning one of two borrowed inputs.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can define a struct that holds a reference and use it correctly.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can apply the three elision rules to a signature.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html">Book §10.3 Validating References with Lifetimes</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-11.html">← Day 11</a> <a href="day-13.html">Day 13 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

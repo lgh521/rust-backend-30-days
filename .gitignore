@@ -1,0 +1,9 @@
+.claude/settings.local.json
+.DS_Store
+target/
+
+# Personal learning state: kept locally, not published
+MISSION.md
+NOTES.md
+learning-records/
+tasks/

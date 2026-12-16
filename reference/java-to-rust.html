@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java → Rust cheat sheet</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="roadmap.html">Roadmap</a>
+  <a href="glossary.html">Glossary</a>
+  <a href="java-to-rust.html">Java → Rust</a>
+</nav>
+
+<h1>Java → Rust</h1>
+<p class="subtitle">The compressed essence of each lesson. Grows daily; print it.</p>
+
+<h2>Tooling <span class="day-tag">Day 1</span></h2>
+<table>
+<thead><tr><th scope="col">Java</th><th scope="col">Rust</th></tr></thead>
+<tbody>
+<tr><td>SDKMAN! / JDK install</td><td><code>rustup default stable</code>, <code>rustup update</code></td></tr>
+<tr><td><code>pom.xml</code></td><td><code>Cargo.toml</code> (+ <code>Cargo.lock</code>, managed by Cargo)</td></tr>
+<tr><td>Maven Central</td><td>crates.io</td></tr>
+<tr><td>IDE compile-on-save</td><td><code>cargo check</code></td></tr>
+<tr><td><code>mvn exec:java</code></td><td><code>cargo run</code> (debug) · <code>cargo run --release</code></td></tr>
+<tr><td><code>mvn package</code></td><td><code>cargo build --release</code> → <code>target/release/</code></td></tr>
+<tr><td>Searching an error message</td><td><code>rustc --explain E0308</code></td></tr>
+</tbody>
+</table>
+
+<h2>Bindings and expressions <span class="day-tag">Day 1</span></h2>
+<table>
+<thead><tr><th scope="col">Java</th><th scope="col">Rust</th></tr></thead>
+<tbody>
+<tr><td><code>final var x = 5;</code></td><td><code>let x = 5;</code> (immutable by default)</td></tr>
+<tr><td><code>var x = 5; x = 6;</code></td><td><code>let mut x = 5; x = 6;</code></td></tr>
+<tr><td><code>static final int MAX = 100_000;</code></td><td><code>const MAX: u32 = 100_000;</code> (type required)</td></tr>
+<tr><td>(not allowed) redeclare <code>x</code></td><td><code>let x = x.trim();</code> — shadowing, type may change</td></tr>
+<tr><td><code>c &gt; 37.5 ? "fever" : "normal"</code></td><td><code>if c &gt; 37.5 { "fever" } else { "normal" }</code></td></tr>
+<tr><td><code>return (f - 32) * 5 / 9;</code></td><td><code>(f - 32.0) * 5.0 / 9.0</code> — last expression, <strong>no semicolon</strong></td></tr>
+<tr><td><code>void</code></td><td><code>()</code>, the unit type</td></tr>
+<tr><td><code>int</code> overflow wraps silently</td><td>Debug: panic. Release: wraps. Explicit: <code>checked_add</code> / <code>wrapping_add</code> / <code>saturating_add</code></td></tr>
+<tr><td><code>Math.addExact</code> throws</td><td><code>a.checked_add(b)</code> returns <code>Option</code></td></tr>
+<tr><td><code>"%.1f".formatted(c)</code></td><td><code>println!("{c:.1}")</code>; debug print <code>{:?}</code></td></tr>
+</tbody>
+</table>
+
+<h2>Types <span class="day-tag">Day 1</span></h2>
+<table>
+<thead><tr><th scope="col">Java</th><th scope="col">Rust</th></tr></thead>
+<tbody>
+<tr><td><code>byte short int long</code></td><td><code>i8 i16 i32 i64</code> (+ <code>i128</code>); default integer is <code>i32</code></td></tr>
+<tr><td>(no unsigned)</td><td><code>u8 u16 u32 u64 u128</code></td></tr>
+<tr><td><code>int</code> index / <code>.length</code></td><td><code>usize</code> (pointer-sized; what <code>.len()</code> returns)</td></tr>
+<tr><td><code>float double</code></td><td><code>f32 f64</code>; default <code>f64</code></td></tr>
+<tr><td><code>char</code> (2-byte UTF-16 unit)</td><td><code>char</code> (4-byte Unicode scalar): <code>'🦀'</code> fits</td></tr>
+<tr><td><code>077</code> octal</td><td><code>0o77</code>; also <code>0xff</code>, <code>0b1111_0000</code>, <code>b'A'</code>, <code>57u8</code></td></tr>
+<tr><td><code>record Pair(int a, double b)</code></td><td>tuple <code>(i32, f64)</code>; <code>let (a, b) = t;</code> or <code>t.0</code></td></tr>
+<tr><td><code>int[] a = new int[5];</code> (heap)</td><td><code>let a = [0; 5];</code> type <code>[i32; 5]</code> (stack, fixed length)</td></tr>
+<tr><td><code>ArrayList&lt;T&gt;</code></td><td><code>Vec&lt;T&gt;</code> (Day 9)</td></tr>
+<tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>panic: <code>index out of bounds: the len is 5 but the index is 10</code></td></tr>
+</tbody>
+</table>
+
+<h2>Functions and control flow <span class="day-tag">Day 1</span></h2>
+<table>
+<thead><tr><th scope="col">Java</th><th scope="col">Rust</th></tr></thead>
+<tbody>
+<tr><td><code>static int addOne(int x)</code></td><td><code>fn add_one(x: i32) -&gt; i32</code> (snake_case; param types mandatory)</td></tr>
+<tr><td><code>x = y = 6</code></td><td>Not allowed: assignment and <code>let</code> are statements</td></tr>
+<tr><td><code>while (true) { … }</code></td><td><code>loop { … }</code>; <code>break value</code> makes the loop return it</td></tr>
+<tr><td><code>outer: for … break outer;</code></td><td><code>'outer: for … break 'outer;</code></td></tr>
+<tr><td><code>for (int i = 0; i &lt; n; i++)</code></td><td><code>for i in 0..n</code>; inclusive <code>0..=n</code>; reverse <code>(0..n).rev()</code></td></tr>
+<tr><td><code>for (int x : xs)</code></td><td><code>for x in xs</code></td></tr>
+<tr><td><code>/** Javadoc */</code></td><td><code>/// doc comment</code> (Day 15); plain comments <code>//</code></td></tr>
+</tbody>
+</table>
+
+<h2>Error codes met so far</h2>
+<table>
+<thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">Usual fix</th></tr></thead>
+<tbody>
+<tr><td><code>E0308</code></td><td>Mismatched types (often: stray <code>;</code> makes a body return <code>()</code>)</td><td>Remove the semicolon on the final expression</td></tr>
+<tr><td><code>E0308</code></td><td>Also: <code>if</code> condition not a <code>bool</code>; <code>if</code>/<code>else</code> arms of different types; <code>mut</code> variable given a new type</td><td>Make the types agree, or shadow with a new <code>let</code></td></tr>
+<tr><td><code>E0384</code></td><td>Assigned twice to an immutable binding</td><td><code>let mut</code>, or shadow with a new <code>let</code></td></tr>
+<tr><td><code>E0284</code></td><td>Type annotations needed (e.g. <code>"42".parse()</code>)</td><td>Annotate: <code>let n: u32 = …</code></td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

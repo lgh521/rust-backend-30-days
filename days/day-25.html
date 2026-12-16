@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 25 — Persistence behind a repository trait</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-25">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-24.html">← Day 24</a>
+  <a href="day-26.html">Day 26 →</a>
+</nav>
+
+<p class="part">Week 4 · Backend capstone · Day 25 of 30</p>
+<h1>Persistence behind a repository trait</h1>
+<p class="subtitle">A real database</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Swap the in-memory store for a database without touching handlers — the repository pattern in Rust.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 25 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>A <code>UserRepository</code> trait with async methods; handlers depend on the trait, not the database.</li>
+  <li>Crate choice (verified on the day with you): sqlx (async, SQL-first), diesel, or sea-orm.</li>
+  <li>Connection pools, migrations, and parameterised queries only (no string-built SQL).</li>
+  <li>In-memory implementation kept for unit tests.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Repository pattern + HikariCP + Flyway; JDBC/JPA → the chosen crate.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Building SQL with <code>format!</code> (injection).</li>
+  <li>Holding a pooled connection across unrelated awaits.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Implement the repository for the chosen database with migrations; keep the in-memory version; switch via configuration.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>Handlers depend only on the repository trait.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>My service persists users with parameterised queries and migrations.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can run unit tests against the in-memory repository.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can explain the trade-offs of the crate we chose.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch10-02-traits.html">Book §10.2 Traits</a> · <a href="https://doc.rust-lang.org/book/ch18-02-trait-objects.html">Book §18.2 Trait objects</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-24.html">← Day 24</a> <a href="day-26.html">Day 26 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

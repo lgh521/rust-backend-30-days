@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10 — Error handling</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-10">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-09.html">← Day 9</a>
+  <a href="day-11.html">Day 11 →</a>
+</nav>
+
+<p class="part">Week 2 · Idiomatic Rust · Day 10 of 30</p>
+<h1>Error handling</h1>
+<p class="subtitle"><code>Result</code>, <code>?</code> and <code>panic!</code></p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Errors are values in Rust. Typed errors that map cleanly to HTTP responses (Day 24) start here.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 10 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>panic!</code> is for unrecoverable bugs; <code>RUST_BACKTRACE=1</code> shows a backtrace; a profile can switch unwinding to <code>abort</code>.</li>
+  <li><code>Result&lt;T, E&gt;</code> = <code>Ok(T)</code> / <code>Err(E)</code>; match on it, including on error kinds (e.g. <code>ErrorKind::NotFound</code>).</li>
+  <li><code>unwrap</code> and <code>expect</code> panic on <code>Err</code>; prefer <code>expect</code> with a reason when a failure is truly impossible.</li>
+  <li>The <code>?</code> operator returns the error early and converts it via <code>From</code>; it works in functions returning <code>Result</code> (or <code>Option</code>).</li>
+  <li><code>main</code> may return <code>Result&lt;(), Box&lt;dyn Error&gt;&gt;</code>.</li>
+  <li>When to panic: examples, prototypes, tests, broken invariants. Otherwise return <code>Result</code>.</li>
+  <li>Encode validity in types: a constructor that checks once (e.g. <code>Guess::new</code>) so later code can trust the value.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Checked exceptions become part of the return type; <code>?</code> is like a declared <code>throws</code> that rethrows automatically. <code>panic!</code> ≈ an uncaught <code>RuntimeException</code>.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li><code>unwrap()</code> in production paths.</li>
+  <li>Using <code>?</code> in a function that returns <code>()</code> → E0277.</li>
+  <li>Error types that don't convert with <code>From</code> when using <code>?</code>.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Write <code>fn load_port(path: &amp;str) -&gt; Result&lt;u16, Box&lt;dyn Error&gt;&gt;</code>: read a file, trim, parse; use <code>?</code> throughout; <code>main</code> returns <code>Result</code>. Test with a missing file, bad content and a valid port.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can decide between <code>panic!</code> and <code>Result</code> for a given situation and justify it.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can propagate errors with <code>?</code> and explain what it expands to.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can match on a specific error kind and handle it differently.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>My <code>load_port</code> handles missing file, bad content and success without panicking.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch09-00-error-handling.html">Book ch. 9 Error Handling</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-09.html">← Day 9</a> <a href="day-11.html">Day 11 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

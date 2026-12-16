@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 — Structs and methods</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-05">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-04.html">← Day 4</a>
+  <a href="day-06.html">Day 6 →</a>
+</nav>
+
+<p class="part">Week 1 · Foundations and ownership · Day 5 of 30</p>
+<h1>Structs and methods</h1>
+<p class="subtitle">Data types and <code>impl</code> blocks</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Structs are your domain and DTO types — every request and response body in Week 4 is one.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 5 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Define and build structs; field init shorthand; struct update syntax <code>..other</code> (moves non-<code>Copy</code> fields).</li>
+  <li>Tuple structs (<code>struct Meters(f64);</code>) and unit-like structs (<code>struct Marker;</code>).</li>
+  <li>Structs own their fields: use <code>String</code>, not <code>&amp;str</code>, until you know lifetimes (Day 12).</li>
+  <li><code>#[derive(Debug)]</code> enables <code>{:?}</code> and pretty <code>{:#?}</code>; <code>dbg!</code> prints file/line to stderr and returns the value.</li>
+  <li>Methods live in <code>impl</code> blocks; first parameter <code>&amp;self</code>, <code>&amp;mut self</code> or <code>self</code>.</li>
+  <li>Associated functions without <code>self</code> (e.g. <code>Rectangle::square(3)</code>) act as constructors; <code>Self</code> names the type.</li>
+  <li>Method calls auto-reference: <code>rect.area()</code> works whether you hold the value or a reference.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Like records or final classes — but no inheritance, no constructors (a <code>new</code> function by convention), and mutability is decided by the binding, not the field.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Mutability applies to the whole instance: <code>let mut user</code>, not per field.</li>
+  <li>Struct update syntax moving a <code>String</code> out of the source.</li>
+  <li>Forgetting <code>#[derive(Debug)]</code> → E0277 when printing with <code>{:?}</code>.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Build the Book's <code>Rectangle</code> (<code>area</code>, <code>can_hold</code>, <code>square</code>). Then a <code>User</code> struct with <code>new</code>, a <code>deactivate(&amp;mut self)</code>, and <code>into_email(self) -&gt; String</code>.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can define a struct and a tuple struct, and build them with shorthand and update syntax.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can write methods taking <code>&amp;self</code>, <code>&amp;mut self</code> and <code>self</code>, and say when to use each.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can write a <code>new</code> constructor and call it as <code>Type::new(…)</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I can print structs with <code>#[derive(Debug)]</code>, <code>{:?}</code>, <code>{:#?}</code> and <code>dbg!</code>.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch05-00-structs.html">Book ch. 5 Using Structs</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-04.html">← Day 4</a> <a href="day-06.html">Day 6 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

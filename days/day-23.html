@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 23 — axum: routes, handlers, JSON</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-23">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-22.html">← Day 22</a>
+  <a href="day-24.html">Day 24 →</a>
+</nav>
+
+<p class="part">Week 4 · Backend capstone · Day 23 of 30</p>
+<h1>axum: routes, handlers, JSON</h1>
+<p class="subtitle">Your first REST endpoints</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Start the capstone service: a small REST API with JSON in and out.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 23 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>Router::new().route("/users/{id}", get(handler))</code>; axum 0.8 path captures use <code>{param}</code>.</li>
+  <li>Handlers are async functions; arguments are <em>extractors</em>: <code>Path</code>, <code>Query</code>, <code>Json</code>.</li>
+  <li>Anything implementing <code>IntoResponse</code> can be returned (strings, <code>Json</code>, status-code tuples).</li>
+  <li>serde: <code>#[derive(Serialize, Deserialize)]</code> on request/response structs.</li>
+  <li>Serve: <code>tokio::net::TcpListener::bind(…)</code> then <code>axum::serve(listener, app)</code>.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>Spring <code>@RestController</code>, <code>@PathVariable</code>, <code>@RequestParam</code>, <code>@RequestBody</code> + Jackson → routes, extractors and serde.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Old <code>/:id</code> syntax from older tutorials (axum 0.8 uses <code>/{id}</code>).</li>
+  <li>Extractor order: the body-consuming extractor (<code>Json</code>) must be last.</li>
+  <li>Missing tokio features for <code>#[tokio::main]</code>.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Create <code>capstone/</code> (crates confirmed with you first): <code>GET /health</code>, <code>POST /users</code>, <code>GET /users/{id}</code>, <code>GET /users?limit=</code>, stored in memory for now.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can define routes with path captures and query parameters.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can accept and return JSON with serde-derived types.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can return different status codes from a handler.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>My capstone serves the four endpoints and I tested them with <code>curl</code>.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://docs.rs/axum/latest/axum/">axum documentation</a> · <a href="https://docs.rs/axum/latest/axum/struct.Router.html">axum Router</a> · <a href="https://serde.rs/">serde</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-22.html">← Day 22</a> <a href="day-24.html">Day 24 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

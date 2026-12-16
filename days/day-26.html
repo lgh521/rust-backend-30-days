@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 26 — Integration tests and tracing</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-26">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-25.html">← Day 25</a>
+  <a href="day-27.html">Day 27 →</a>
+</nav>
+
+<p class="part">Week 4 · Backend capstone · Day 26 of 30</p>
+<h1>Integration tests and tracing</h1>
+<p class="subtitle">Testing the service; observability</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Prove the service works end to end, and make it observable in production.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 26 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li><code>#[tokio::test]</code> for async tests.</li>
+  <li>Test routes without a network by calling the router as a service, or start it on a random port and call it over HTTP.</li>
+  <li>The <code>tracing</code> crate: events and spans with structured fields; a subscriber decides output format.</li>
+  <li>Request-level tracing middleware adds a span per request.</li>
+  <li>Log IDs, never personal data.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>MockMvc / WebTestClient and Testcontainers → router tests and real-port tests. SLF4J + MDC → <code>tracing</code> spans with fields.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Tests sharing one database without isolation.</li>
+  <li>Logging request bodies containing personal data.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Add integration tests for every endpoint including error paths; add tracing with a span per request and a structured log line per error.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>Every endpoint has an integration test, including at least one failure path each.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can write an async test with <code>#[tokio::test]</code>.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>My service emits structured logs with a span per request.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>No personal data appears in logs.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://tokio.rs/tokio/topics/tracing">Tokio: Getting started with Tracing</a> · <a href="https://tokio.rs/tokio/topics/testing">Tokio: Unit Testing</a> · <a href="https://doc.rust-lang.org/book/ch11-00-testing.html">Book ch. 11 Writing Automated Tests</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-25.html">← Day 25</a> <a href="day-27.html">Day 27 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>

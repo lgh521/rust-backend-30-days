@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 29 — Performance</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-scope="day-29">
+<main>
+<nav class="course-nav" aria-label="Course">
+  <a href="../reference/roadmap.html">Roadmap</a>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/java-to-rust.html">Java → Rust</a>
+  <a href="day-28.html">← Day 28</a>
+  <a href="day-30.html">Day 30 →</a>
+</nav>
+
+<p class="part">Week 4 · Backend capstone · Day 29 of 30</p>
+<h1>Performance</h1>
+<p class="subtitle">Measure, then optimise</p>
+
+<div class="win">
+  <span class="label">Why today matters</span>
+  <p>Know how to measure a Rust service and fix the usual Java-habit inefficiencies.</p>
+</div>
+
+<div class="read">
+  <span class="label">Learning material</span>
+  <p><strong>Full lesson:</strong> written on the day, matched to how your earlier quizzes went. Ask your teacher "next lesson" (or "Day 29 lesson") and it will be linked here.</p>
+  <p><strong>Time:</strong> ~25 min lesson · ~35 min practice.</p>
+</div>
+
+<h2>Key ideas</h2>
+<ul>
+  <li>Measure only release builds.</li>
+  <li>Iterators vs loops: same machine code (zero-cost abstractions).</li>
+  <li>Common wins: avoid needless <code>clone()</code>, borrow <code>&amp;str</code> instead of allocating <code>String</code>, <code>Vec::with_capacity</code>.</li>
+  <li>Benchmarking with a benchmark crate (chosen on the day); profiling on macOS with Instruments or a flamegraph tool.</li>
+  <li>Load-test the service before and after a change.</li>
+</ul>
+
+<div class="java">
+  <span class="label">Java bridge</span>
+  <p>JMH → a benchmark crate; JFR / async-profiler → Instruments / flamegraphs. No GC tuning needed — allocation counts matter instead.</p>
+</div>
+
+<h2>Pitfalls to expect</h2>
+<ul>
+  <li>Benchmarking debug builds.</li>
+  <li>Optimising without a measurement.</li>
+</ul>
+
+<h2>Practice</h2>
+<p>Benchmark one hot function of the capstone, remove one unnecessary allocation, and show the before/after numbers.</p>
+
+<h2 id="pass">Pass expectations <span class="progress-count day-tag"></span></h2>
+<p>Tick an item only when you can do it <em>without notes</em>. When all are ticked, the roadmap marks this day as passed.</p>
+<ul class="pass-list">
+  <li><label class="check"><input type="checkbox" data-key="p1"><span>I can benchmark a function in a release build.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p2"><span>I can find and remove an unnecessary allocation or clone.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p3"><span>I can explain why iterator chains cost no more than loops.</span></label></li>
+  <li><label class="check"><input type="checkbox" data-key="p4"><span>I have before/after numbers for one optimisation.</span></label></li>
+</ul>
+
+<p class="source"><a href="https://doc.rust-lang.org/book/ch13-04-performance.html">Book §13.4 Performance: Loops vs Iterators</a> · <a href="https://doc.rust-lang.org/book/ch14-01-release-profiles.html">Book §14.1 Release Profiles</a></p>
+
+<div class="ask">
+  <span class="label">Ask your teacher</span>
+  <p>Stuck on an item, or not sure you really pass it? Ask in the terminal and I'll quiz you on it or explain it another way.</p>
+</div>
+
+<footer><a href="day-28.html">← Day 28</a> <a href="day-30.html">Day 30 →</a></footer>
+</main>
+<script src="../assets/checklist.js"></script>
+</body>
+</html>
